@@ -1,0 +1,17 @@
+{
+  "name": "SIG-PDU · Seguimiento al PDU 2020-2030",
+  "short_name": "SIG-PDU",
+  "description": "Prototipo educativo para el seguimiento al Plan de Desarrollo Universitario de la Universidad del Magdalena. Usa solo datos ficticios.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6FB",
+  "theme_color": "#26398A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

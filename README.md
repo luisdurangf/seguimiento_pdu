@@ -17,6 +17,7 @@ SIG-PDU reúne ese flujo en un solo lugar y conecta a las **unidades responsable
 - **Inicio por perfil:** cada usuario ve lo que tiene pendiente hoy (por reportar, devueltos, por revisar, validados) con accesos directos.
 - **Registro guiado en 5 pasos:** indicador, medición, descripción, evidencias y envío, con el periodo, la vigencia y la fecha de corte siempre visibles.
 - **Periodos definidos por la OAP:** la OAP abre los periodos de reporte; las vigencias anteriores (2022–2025) pueden abrirse para reportes extemporáneos o ajustes.
+- **Modo móvil e instalable:** barra de navegación inferior, vistas en tarjetas y aplicación web instalable (PWA) con el escudo de la Universidad como ícono; funciona sin conexión después de la primera carga.
 - **Ayudas integradas:** recorrido guiado, explicaciones ⓘ en los términos técnicos y línea de estado de cada caso.
 - **Validación previa automática** antes del envío: formato del dato, tipo de acumulación, variaciones atípicas y presencia de soportes.
 - **Bandeja de validación de la OAP:** lista de chequeo de evidencias, observaciones, validación (con ajuste si aplica) o devolución a la unidad.
@@ -53,6 +54,7 @@ Solo cuentan las mediciones **validadas** por la OAP.
 ## Aspectos técnicos
 
 - Un solo archivo HTML autocontenido (HTML, CSS y JavaScript), sin librerías ni servicios externos.
+- Archivos de la aplicación instalable: `manifest.webmanifest`, `sw.js` (funcionamiento sin conexión) e íconos `icon-*.png`. El `index.html` también funciona solo si se abre sin ellos.
 - Los datos se guardan en el `localStorage` del navegador.
 - Los PDF y el Excel se generan dentro del navegador.
 - Interfaz responsiva para computador y celular.
