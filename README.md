@@ -14,7 +14,10 @@ SIG-PDU reúne ese flujo en un solo lugar y conecta a las **unidades responsable
 
 ## Funcionalidades
 
-- **Registro de avance por periodo:** cada unidad reporta la medición de sus indicadores con la descripción del avance, las actividades, la fuente del dato y las evidencias.
+- **Inicio por perfil:** cada usuario ve lo que tiene pendiente hoy (por reportar, devueltos, por revisar, validados) con accesos directos.
+- **Registro guiado en 5 pasos:** indicador, medición, descripción, evidencias y envío, con el periodo, la vigencia y la fecha de corte siempre visibles.
+- **Periodos definidos por la OAP:** la OAP abre los periodos de reporte; las vigencias anteriores (2022–2025) pueden abrirse para reportes extemporáneos o ajustes.
+- **Ayudas integradas:** recorrido guiado, explicaciones ⓘ en los términos técnicos y línea de estado de cada caso.
 - **Validación previa automática** antes del envío: formato del dato, tipo de acumulación, variaciones atípicas y presencia de soportes.
 - **Bandeja de validación de la OAP:** lista de chequeo de evidencias, observaciones, validación (con ajuste si aplica) o devolución a la unidad.
 - **Trazabilidad completa** de cada caso: quién hizo qué y cuándo.

@@ -7,9 +7,9 @@
 <meta name="description" content="Prototipo educativo para el registro, validación y consolidación del seguimiento al PDU 2020-2030. Usa solo datos ficticios.">
 <style>
 :root{
-  --navy:#26398A; --navy2:#1B2A66; --green:#0F9D6E; --teal:#13808C; --bg:#F3F5F9; --card:#FFFFFF;
+  --navy:#26398A; --navy2:#1B2A66; --green:#0F9D6E; --teal:#13808C; --bg:#F4F6FB; --card:#FFFFFF;
   --text:#1E2433; --muted:#667085; --line:#E3E7EF; --soft:#EEF1F8; --ok:#0F9D6E; --warn:#B7791F; --bad:#D23B3B; --info:#2563EB;
-  --r:12px; --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.08);
+  --r:14px; --sh:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.05);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -21,28 +21,41 @@ h2{font-size:16px;margin:0 0 10px;color:var(--navy2)}
 h3{font-size:14.5px;margin:18px 0 10px;color:var(--navy2)}
 h3:first-child{margin-top:0}
 small,.muted{color:var(--muted)}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px 20px;color:#fff;background:linear-gradient(90deg,var(--navy2),var(--navy) 35%,var(--teal) 75%,var(--green));box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.logo{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.brand .t1{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .t2{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--navy2);border-bottom:1px solid var(--line)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--navy),var(--teal) 55%,var(--green))}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1;text-decoration:none;color:inherit}
+.logo{width:48px;height:48px;object-fit:contain;flex:none}
+.brand .t1{font-weight:800;font-size:16px;color:var(--navy2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.brand .t1b{font-weight:600;color:#475467;font-size:14.5px;margin-left:6px}
+.brand .t2{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .perfil{display:flex;align-items:center;gap:8px;font-size:12px}
-.perfil select{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:8px;padding:6px 8px;max-width:330px}
-.perfil select option{color:#1E2433}
-.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
-.aviso{display:flex;gap:10px;align-items:flex-start;background:#FFF7E6;border-bottom:1px solid #F2C46D;color:#6B4300;padding:8px 20px;font-size:13px}
+.perfil select{background:#F5F7FC;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:8px 32px 8px 14px;max-width:320px;font-weight:600;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rolechip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.rolechip.oap{background:#E9EDFB;color:var(--navy)}
+.rolechip.uni{background:#E3F6EF;color:#0B7A57}
+.rolechip.light{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;flex:none}
+.iconbtn:hover{background:#F2F5FC}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:10px;padding:7px 11px;cursor:pointer;font-size:16px}
+.aviso{display:flex;gap:10px;align-items:center;justify-content:center;background:#FFF8EA;border-bottom:1px solid #F5D594;color:#6B4300;padding:7px 20px;font-size:12.5px;margin-top:3px}
 .aviso b{color:#5A3800}
+.avi-ic{width:18px;height:18px;border-radius:50%;background:#E0A21B;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
 .layout{display:flex;max-width:1480px;margin:0 auto;min-height:calc(100vh - 100px)}
-nav#nav{width:236px;flex:none;padding:18px 12px;position:sticky;top:60px;align-self:flex-start;max-height:calc(100vh - 60px);overflow:auto}
+nav#nav{width:240px;flex:none;padding:18px 12px;position:sticky;top:72px;align-self:flex-start;max-height:calc(100vh - 72px);overflow:auto}
 nav#nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#344054;text-decoration:none;font-weight:500;margin-bottom:2px}
 nav#nav a:hover{background:#E8ECF5}
-nav#nav a.on{background:var(--navy);color:#fff}
+nav#nav a.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(38,57,138,.25)}
 nav#nav a svg{width:18px;height:18px;flex:none}
 nav#nav .badge{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
 nav#nav a.on .badge{background:#fff;color:var(--navy)}
 nav#nav .navsep{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#98A2B3;margin:14px 12px 6px}
-nav#nav .rolbox{margin:16px 6px 0;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
-nav#nav .rolbox b{display:block;color:var(--text);font-size:12.5px}
+nav#nav .rolbox{margin:18px 4px 0;padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:11.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+nav#nav .rolbox>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:#E9EDFB;color:var(--navy)}
+nav#nav .rolbox.uni>span{background:#E3F6EF;color:#0B7A57}
+nav#nav .rolbox svg{width:16px;height:16px}
+nav#nav .rolbox b{display:block;color:var(--text);font-size:12.5px;margin:1px 0 2px}
+nav#nav .rolbox small{display:block}
 main{flex:1;min-width:0;padding:20px 24px 60px}
 .page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .page-head p{margin:2px 0 0;color:var(--muted)}
@@ -51,7 +64,7 @@ main{flex:1;min-width:0;padding:20px 24px 60px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);position:relative}
 .kpi .l{font-size:12px;color:var(--muted);font-weight:600}
 .kpi .v{font-size:26px;font-weight:800;color:var(--navy2);margin-top:4px;letter-spacing:-.02em}
 .kpi .s{font-size:12px;color:var(--muted)}
@@ -154,7 +167,7 @@ label.f small{font-weight:400}
 .notice.ok{background:#E8F7F0;border:1px solid #A9E3C9;color:#05543C}
 .modal{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto}
 .modal.hidden{display:none}
-.modal-box{background:#fff;border-radius:14px;width:100%;max-width:1020px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-box{background:#fff;border-radius:18px;width:100%;max-width:1020px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;border-radius:14px 14px 0 0;z-index:2}
 .modal-head h3{margin:0;flex:1;font-size:16px}
 .modal-head .x{border:0;background:#F2F4F7;width:34px;height:34px;border-radius:9px;font-size:20px;cursor:pointer}
@@ -209,6 +222,242 @@ label.f small{font-weight:400}
 .right{text-align:right}
 .mt{margin-top:16px}
 .hide-sm{}
+
+/* ====== Componentes de experiencia (v2) ====== */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:28px 30px;color:#fff;background:linear-gradient(120deg,#1B2A66 0%,#26398A 42%,#13808C 78%,#0F9D6E 100%);box-shadow:0 12px 30px rgba(38,57,138,.22);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:22px}
+.hero.uni{background:linear-gradient(120deg,#0E5F6B 0%,#13808C 40%,#0F9D6E 78%,#3DAE6E 100%)}
+.hero .wave,.tour-art .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:65%;pointer-events:none}
+.hero-txt{position:relative;z-index:1;min-width:0}
+.hero h1{color:#fff;font-size:30px;margin:12px 0 6px;letter-spacing:-.02em}
+.hero p{color:rgba(255,255,255,.9);margin:0;font-size:15px;max-width:640px}
+.hero .period{display:inline-flex;align-items:center;gap:8px;border-radius:14px!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 12px;border-radius:99px;font-size:13px;margin-top:16px;flex-wrap:wrap}
+.hero .period svg{width:15px;height:15px}
+.hero .period .days{background:#fff;color:var(--navy2);border-radius:99px;padding:1px 9px;font-size:12px}
+.hero .ptrack{height:6px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;max-width:460px;overflow:hidden}
+.hero .ptrack i{display:block;height:100%;background:#fff;border-radius:99px}
+.hero-ring{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-ring small{color:rgba(255,255,255,.85);font-size:12px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}
+.section-title h2{margin:0}
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.task{--tc:var(--navy);background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s,border-color .15s;cursor:pointer;text-decoration:none;color:inherit;position:relative;overflow:hidden;text-align:left;font:inherit}
+.task::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--tc);opacity:.85}
+.task:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(16,24,40,.09);border-color:#D5DCEC}
+.task .ti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,#fff)}
+.task .ti svg{width:21px;height:21px}
+.task .n{font-size:34px;font-weight:800;line-height:1.05;color:var(--tc);margin-top:6px}
+.task .t{font-weight:700;font-size:14.5px}
+.task .d{font-size:12.5px;color:var(--muted);min-height:34px}
+.task .go{margin-top:6px;font-weight:700;font-size:13px;color:var(--tc);display:flex;align-items:center;gap:6px}
+.task .go svg{width:15px;height:15px;transition:transform .15s}
+.task:hover .go svg{transform:translateX(3px)}
+.task.hot{box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 35%,transparent),var(--sh)}
+.queue{list-style:none;margin:0;padding:0}
+.queue li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.queue li:last-child{border-bottom:0}
+.queue .qd{width:8px;height:36px;border-radius:99px;flex:none}
+.queue .qm{flex:1;min-width:0}
+.queue .qm b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue .qm small{color:var(--muted)}
+.deplist .dep{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 44px;gap:12px;align-items:center;padding:8px 0;font-size:13px}
+.deplist .dep b{text-align:right;font-variant-numeric:tabular-nums}
+.how{margin-top:26px}
+.howgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.howgrid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.howgrid span{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;margin-bottom:6px}
+.howgrid .oap span{background:var(--green)}
+.howgrid small{color:var(--muted)}
+.alertbox{display:flex;gap:12px;align-items:flex-start;background:#FFF4F4;border:1px solid #F7C6C6;border-radius:16px;padding:14px 16px;margin-bottom:20px;color:#7A1A12}
+.alertbox>svg{width:22px;height:22px;flex:none;color:var(--bad);margin-top:2px}
+.alertbox>div{flex:1;min-width:0}
+.devrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed #F2C2C2;margin-top:8px;font-size:13px}
+.empty svg{width:34px;height:34px;color:#98A2B3;display:block;margin:0 auto 8px}
+.empty p{margin:0}
+/* Tarjetas de indicador */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.icard{--c:#ccc;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px 18px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:9px;transition:.15s;text-align:left;font:inherit;color:inherit;min-height:150px}
+.icard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.icard:hover{border-color:#B9C5F0;box-shadow:0 8px 18px rgba(38,57,138,.1);transform:translateY(-2px)}
+.icard:focus-visible{outline:3px solid #B9C5F0}
+.icard .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icard .cod{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.icard .nm{font-weight:650;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.icard .resp{font-size:11.5px;color:var(--muted)}
+.icard .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:12px;color:var(--muted)}
+.icard .act{font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.icard.lock{background:#FAFBFD}
+.icard.lock .act{color:var(--muted)}
+.icard.hot{border-color:#F3B4B4;background:#FFFAFA}
+.icard.hot .act{color:var(--bad)}
+.minibar{height:6px;background:#EEF1F8;border-radius:99px;overflow:hidden}
+.minibar i{display:block;height:100%;background:var(--c);border-radius:99px}
+/* Asistente */
+.stepper{display:flex;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:16px;box-shadow:var(--sh);overflow-x:auto;gap:4px}
+.stepper .st{flex:1;display:flex;align-items:center;gap:10px;min-width:max-content;background:none;border:0;font:inherit;color:#98A2B3;padding:0;cursor:pointer}
+.stepper .st:disabled{cursor:not-allowed}
+.stepper .st .c{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid #D0D5DD;background:#fff;color:#98A2B3;flex:none;transition:.2s}
+.stepper .st .lb{font-size:13px;font-weight:700}
+.stepper .st:not(:last-child)::after{content:"";flex:1;height:2px;background:#E4E7EC;min-width:18px;margin:0 6px;border-radius:2px}
+.stepper .st.done{color:var(--text)}
+.stepper .st.done .c{background:var(--green);border-color:var(--green);color:#fff}
+.stepper .st.done::after{background:var(--green)}
+.stepper .st.now{color:var(--navy2)}
+.stepper .st.now .c{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 5px #E1E7FA}
+.wiz-card{padding:22px}
+.q{font-size:19px;font-weight:800;color:var(--navy2);margin:0 0 4px;letter-spacing:-.01em}
+.qd{color:var(--muted);margin:0 0 16px}
+.wiz-nav{position:sticky;bottom:12px;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:16px;box-shadow:0 8px 24px rgba(16,24,40,.08)}
+.wiz-nav>div:last-child{text-align:right}
+.wiz-mid{display:flex;align-items:center;gap:12px}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#98A2B3}
+.search input{padding-left:38px!important;height:44px;font-size:15px}
+.ficha .fn{font-weight:800;font-size:15px;line-height:1.35;color:var(--navy2)}
+.bignum{display:flex;align-items:stretch;border:2px solid #D0D5DD;border-radius:16px;overflow:hidden;max-width:460px;background:#fff;transition:.15s}
+.bignum input{border:0!important;font-size:30px;font-weight:800;padding:14px 18px;color:var(--navy2);outline:none!important;border-radius:0!important}
+.bignum span{display:grid;place-items:center;padding:0 18px;background:var(--soft);color:#475467;font-weight:700;font-size:13px;white-space:nowrap}
+.bignum:focus-within{border-color:var(--navy);box-shadow:0 0 0 5px #E1E7FA}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.opt{border:2px solid #D0D5DD;border-radius:16px;padding:16px 18px;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:.15s;display:flex;flex-direction:column;gap:4px}
+.opt b{font-size:17px}
+.opt small{color:var(--muted)}
+.opt:hover{border-color:#B9C5F0}
+.opt.on{border-color:var(--green);background:#EFFAF5;box-shadow:0 0 0 5px #D9F2E6}
+.counter{font-size:12px;color:var(--muted);text-align:right;font-weight:600}
+.counter.ok{color:var(--ok)}
+.tipbox{display:flex;gap:12px;align-items:flex-start;background:#F5F8FF;border:1px dashed #C7D3F5;border-radius:14px;padding:13px 15px;font-size:13.5px;color:#344054}
+.tipbox>svg{width:20px;height:20px;color:var(--navy);flex:none;margin-top:1px}
+.linkbtn{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:0;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px}
+.dropzone{border:2px dashed #C9D2E6;border-radius:16px;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#FAFBFE}
+.dropzone>svg{width:34px;height:34px;color:var(--navy)}
+.filebox{flex-direction:row!important;align-items:center;gap:10px!important;border:1px dashed #D0D5DD;border-radius:10px;padding:10px 12px;font-weight:500!important;cursor:pointer;background:#fff}
+.filebox>svg{width:18px;height:18px;color:var(--navy);flex:none}
+.filebox span{flex:1}
+.filebox input{max-width:220px;font-size:12px}
+.sum-sec{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#FCFDFF}
+.sum-sec h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;color:var(--navy2);font-size:13.5px;text-transform:uppercase;letter-spacing:.04em}
+.sumnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.sumnums div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.sumnums span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.sumnums b{font-size:18px}
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+.evmini{list-style:none;margin:0;padding:0;font-size:13px}
+.evmini li{display:flex;gap:8px;align-items:center;padding:4px 0}
+.evmini svg{width:15px;height:15px;color:var(--navy);flex:none}
+.succ{max-width:760px;margin:10px auto;text-align:center;padding:36px 30px}
+.succ .chk{width:88px;height:88px;border-radius:50%;background:#E3F6EE;color:var(--green);display:grid;place-items:center;margin:0 auto 14px;animation:pop .45s ease}
+.succ .chk svg{width:44px;height:44px}
+.succ h1{font-size:26px}
+.succ-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+/* Ayudas */
+.tip{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#E3E8F6;color:var(--navy);font:italic 800 11px Georgia,serif;border:0;cursor:help;position:relative;vertical-align:middle;margin-left:3px;padding:0}
+.tip:hover,.tip:focus{background:var(--navy);color:#fff;outline:none}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:max-content;max-width:250px;background:#1E2433;color:#fff;padding:9px 11px;border-radius:10px;font:400 12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:normal;text-transform:none;letter-spacing:0}
+.tip:hover::before,.tip:focus::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);border:6px solid transparent;border-top-color:#1E2433;z-index:60}
+/* Estado del caso */
+.sline{display:flex;align-items:flex-start;margin:6px 0 14px}
+.sline .s{flex:1;text-align:center;position:relative;font-size:12px;color:#98A2B3;font-weight:700}
+.sline .s .c{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:#fff;border:2px solid #D0D5DD;position:relative;z-index:1;font-size:12px}
+.sline .s:not(:first-child)::before{content:"";position:absolute;top:14px;right:50%;width:100%;height:2px;background:#E4E7EC}
+.sline .s.done .c{background:var(--green);border-color:var(--green);color:#fff}
+.sline .s.done::before,.sline .s.now::before,.sline .s.bad::before{background:var(--green)}
+.sline .s.now .c{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 5px #E1E7FA}
+.sline .s.bad .c{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 0 0 5px #FBE1E1}
+.sline .s.now,.sline .s.done{color:var(--text)}
+.sline .s.bad{color:var(--bad)}
+.explain{display:flex;gap:12px;align-items:flex-start;background:#F6F8FD;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.explain>svg{width:20px;height:20px;color:var(--navy);flex:none;margin-top:1px}
+.det-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.det-title{font-weight:800;font-size:17px;color:var(--navy2);margin-bottom:12px;line-height:1.35}
+.review .rv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.review.calm{background:#FBFCFE;border-color:var(--line)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.qchip{border:1px dashed #BFC8DD;background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer;font-weight:500;color:#344054}
+.qchip:hover{border-style:solid;border-color:var(--navy);color:var(--navy)}
+.nextbar{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#E8F7F0;border:1px solid #A9E3C9;color:#05543C;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.nextbar>span{display:inline-flex;align-items:center;gap:8px}
+/* Recorrido */
+#tour{position:fixed;inset:0;z-index:90;background:rgba(16,24,40,.6);display:none;place-items:center;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.tour-box{background:#fff;border-radius:22px;max-width:560px;width:100%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:pop .3s ease}
+.tour-art{height:190px;background:linear-gradient(120deg,#1B2A66,#26398A 45%,#13808C 80%,#0F9D6E);display:grid;place-items:center;position:relative;color:#fff}
+.tour-ic{width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;position:relative}
+.tour-ic svg{width:46px;height:46px}
+.tour-logo{width:118px;height:118px;border-radius:50%;background:#fff;padding:8px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.tour-step{position:absolute;top:14px;right:16px;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px}
+.tour-body{padding:22px 26px 6px}
+.tour-body h2{font-size:21px;margin-bottom:8px}
+.tour-body p{margin:0;color:#475467;font-size:14.5px}
+.tour-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 26px 22px;flex-wrap:wrap}
+.tour-dots{display:flex;gap:6px}
+.tour-dots i{width:8px;height:8px;border-radius:99px;background:#D0D5DD;transition:.2s}
+.tour-dots i.on{width:22px;background:var(--navy)}
+.ring{display:block}
+
+/* Franja del periodo */
+.perbanner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(120deg,#EEF2FD,#E8F6F1);border:1px solid #CFD9F3;border-left:6px solid var(--navy);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.pb-ic{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.pb-ic svg{width:24px;height:24px}
+.pb-k{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.pb-t{font-size:21px;font-weight:800;color:var(--navy2);letter-spacing:-.01em;line-height:1.2;margin:2px 0}
+.pb-d{font-size:13.5px;color:#344054}
+.pb-side{display:flex;gap:10px}
+.pb-side>div{background:#fff;border:1px solid #DCE3F3;border-radius:12px;padding:8px 12px;min-width:96px}
+.pb-side span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.pb-side b{font-size:15px;color:var(--navy2)}
+.pb-side small{display:block;font-size:11px;color:var(--teal);font-weight:700}
+.pb-sel{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px dashed #C9D4EE;padding-top:12px}
+.seg{display:inline-flex;background:#fff;border:1px solid #CFD9F3;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:7px 12px;font:inherit;font-weight:700;font-size:13px;color:#475467;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.pb-ext{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;background:#FFF4F4;border:1px solid #F7C6C6;color:#7A1A12;border-radius:12px;padding:10px 12px;font-size:13px}
+.pb-ext svg{width:18px;height:18px;flex:none;color:var(--bad);margin-top:1px}
+.grid.par{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:900px){.grid.par{grid-template-columns:1fr}}
+.sum-sec.per{background:#EEF2FD;border-color:#CFD9F3}
+@media (max-width:900px){.perbanner{grid-template-columns:auto minmax(0,1fr)}.pb-side{grid-column:1/-1;flex-wrap:wrap}}
+@media (max-width:640px){.pb-t{font-size:18px}.pb-ic{width:40px;height:40px}.pb-side>div{flex:1;min-width:0}}
+@media (max-width:1200px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.howgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .brand .t1b{display:none}
+  .perfil .rolechip{display:none}
+  .stepper .st .lb{display:none}
+  .stepper .st.now .lb{display:inline}
+}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr;padding:22px 20px}
+  .hero h1{font-size:24px}
+  .hero-ring{flex-direction:row;justify-content:flex-start}
+  .hero-ring .ring{width:84px;height:84px}
+  .tasks{gap:10px}
+  .task{padding:14px}
+  .task .n{font-size:28px}
+  .task .d{display:none}
+  .howgrid{grid-template-columns:1fr 1fr}
+  .wiz-card{padding:16px}
+  .wiz-nav{grid-template-columns:auto 1fr auto;padding:10px;bottom:8px}
+  .wiz-mid .mini{display:none}
+  .opts{grid-template-columns:1fr}
+  .bignum input{font-size:24px}
+  .sumnums{grid-template-columns:1fr 1fr 1fr}
+  .perfil select{max-width:150px;padding:7px 26px 7px 10px;font-size:12px}
+  .logo{width:38px;height:38px}
+  .brand .t2{display:none}
+  .iconbtn{width:34px;height:34px}
+  .tbl.cards thead{display:none}
+  .tbl.cards,.tbl.cards tbody,.tbl.cards tr,.tbl.cards td{display:block;width:100%}
+  .tbl.cards tr{border-bottom:10px solid var(--bg);padding:8px 0}
+  .tbl.cards td{border:0;padding:4px 14px;display:flex;gap:10px;justify-content:space-between;align-items:center;text-align:right}
+  .tbl.cards td::before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:12px;text-align:left;flex:none}
+  .tbl.cards td.cstripe{display:block;text-align:left;border-left:4px solid var(--c);font-size:13.5px;margin:2px 0 4px}
+  .tbl.cards td.cstripe::before,.tbl.cards td.acts::before{display:none}
+  .tbl.cards td.acts{justify-content:flex-end;padding-top:8px}
+  .tbl.cards td.hide-sm{display:none}
+  .tbl-wrap:has(.cards){border:0;background:transparent}
+  .deplist .dep{grid-template-columns:1fr 70px 40px}
+}
 @media (max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1024px){.reg{grid-template-columns:1fr}.det-2{grid-template-columns:1fr}}
 @media (max-width:900px){
@@ -218,16 +467,12 @@ label.f small{font-weight:400}
   nav#nav.open{display:block}
   main{padding:16px 14px 50px}
   .g2,.g3{grid-template-columns:1fr}
-  .brand .t2{display:none}
-  .perfil label{display:none}
-  .perfil select{max-width:180px}
   .det-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .calc{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
   .topbar{padding:8px 12px;gap:8px}
-  .brand .t1{font-size:13px}
-  .logo{width:36px;height:36px;padding:2px}
+  .brand .t1{font-size:14px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi.main{grid-column:1/-1}
   .fgrid{grid-template-columns:1fr}
@@ -247,19 +492,20 @@ label.f small{font-weight:400}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
+  <a class="brand" href="#inicio" aria-label="Ir al inicio">
     <img class="logo" id="logoImg" alt="Escudo de la Universidad del Magdalena">
     <div style="min-width:0">
-      <div class="t1">SIG-PDU · Seguimiento al Plan de Desarrollo Universitario 2020-2030</div>
-      <div class="t2">Universidad del Magdalena · Oficina Asesora de Planeación · Prototipo educativo</div>
+      <div class="t1">SIG-PDU <span class="t1b">Seguimiento al Plan de Desarrollo 2020-2030</span></div>
+      <div class="t2">Universidad del Magdalena · Oficina Asesora de Planeación</div>
     </div>
-  </div>
-  <div class="perfil"><label for="perfilSel">Perfil de prueba</label><select id="perfilSel" aria-label="Perfil de prueba"></select></div>
+  </a>
+  <div class="perfil"><span id="roleChip" class="rolechip oap">Perfil</span><label for="perfilSel" class="sr">Perfil de prueba</label><select id="perfilSel" aria-label="Perfil de prueba"></select></div>
+  <button class="iconbtn" id="helpBtn" title="Ver recorrido guiado" aria-label="Ver recorrido guiado">?</button>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
 </header>
 <div class="aviso" role="note">
-  <span aria-hidden="true">⚠</span>
-  <div><b>Prototipo educativo · algorética.</b> Esta aplicación funciona solo con <b>datos ficticios de prueba</b> que se guardan en su navegador (localStorage). Las líneas base, metas, mediciones, ponderaciones y evidencias son supuestos. No registre información real, personal ni confidencial. <a href="#ayuda">Más información</a></div>
+  <span class="avi-ic" aria-hidden="true">!</span>
+  <div><b>Prototipo educativo · algorética.</b> Funciona solo con <b>datos ficticios</b> guardados en este navegador. No registre información real, personal ni confidencial. <a href="#ayuda">Más información</a></div>
 </div>
 <div class="layout">
   <nav id="nav" aria-label="Navegación principal"></nav>
@@ -664,7 +910,7 @@ function seedReportes(base, periodos) {
     rep.actualizado = rep.historial[rep.historial.length - 1].f;
     return rep;
   }
-  const perSem = periodos.find(p => p.tipo === 'Semestral'); const perAnual = periodos.find(p => p.tipo === 'Anual');
+  const perSem = periodos.find(p => p.id === '2026-I'); const perAnual = periodos.find(p => p.id === '2026-A');
   // Corte semestral: 20 reportes validados
   pool.slice(0, 20).forEach(ind => reps.push(mkRep(ind, perSem, 'Validado', 0)));
   // Cierre anual: distribución de estados
@@ -677,10 +923,13 @@ function seedReportes(base, periodos) {
 const KEY = 'sigpdu_unimagdalena_prototipo_v1';
 let S = null;
 let memoriaSinStorage = false;
+function periodosHistoricos() {
+  return [2022, 2023, 2024, 2025].map(y => ({ id: `${y}-A`, vig: y, tipo: 'Anual', nombre: `Cierre anual ${y}`, corte: `${y}-12-31`, inicio: `${y + 1}-01-02`, cierre: `${y + 1}-01-31`, abierto: false }));
+}
 function periodosDefault() {
-  return [
-    { id: '2026-I', vig: 2026, tipo: 'Semestral', nombre: 'Corte I · 2026 (enero–junio)', inicio: '2026-07-01', cierre: '2026-07-31', abierto: false },
-    { id: '2026-A', vig: 2026, tipo: 'Anual', nombre: 'Cierre anual 2026', inicio: '2026-11-15', cierre: '2027-01-31', abierto: true }
+  return [...periodosHistoricos(),
+    { id: '2026-I', vig: 2026, tipo: 'Semestral', nombre: 'Corte I · 2026 (enero–junio)', corte: '2026-06-30', inicio: '2026-07-01', cierre: '2026-07-31', abierto: false },
+    { id: '2026-A', vig: 2026, tipo: 'Anual', nombre: 'Cierre anual 2026', corte: '2026-12-31', inicio: '2026-11-15', cierre: '2027-01-31', abierto: true }
   ];
 }
 function recomendacionesDefault() {
@@ -709,6 +958,9 @@ function cargarEstado() {
   try { raw = localStorage.getItem(KEY); } catch (e) { memoriaSinStorage = true; }
   try { S = raw ? JSON.parse(raw) : null; } catch (e) { S = null; }
   if (!S || S.version !== 1) { S = initState(); guardar(); }
+  // Migración: versiones anteriores del prototipo no traían las vigencias 2022-2025
+  const faltan = periodosHistoricos().filter(h => !S.config.periodos.some(p => p.id === h.id));
+  if (faltan.length) { S.config.periodos.unshift(...faltan); guardar(); }
 }
 function guardar() {
   REV++;
@@ -723,7 +975,19 @@ function nuevoIdReporte(vig) {
 const esOAP = () => S.usuario.rol === 'oap';
 const actorActual = () => esOAP() ? ANALISTA : enlaceDe(S.usuario.unidad);
 const periodoById = id => S.config.periodos.find(p => p.id === id);
-const periodosAbiertos = () => S.config.periodos.filter(p => p.abierto);
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/* Fecha de corte de la información y meses que cubre un periodo */
+function infoCorte(p) {
+  if (!p) return null;
+  const segundo = /II|S2/.test(p.id + ' ' + p.nombre);
+  const corte = p.corte || (p.tipo === 'Semestral' && !segundo ? `${p.vig}-06-30` : `${p.vig}-12-31`);
+  const d = new Date(corte + 'T12:00:00');
+  const mesIni = p.tipo === 'Semestral' && segundo ? 6 : p.tipo === 'Semestral' || p.tipo === 'Anual' ? 0 : null;
+  const cubre = mesIni != null ? `${MESES[mesIni]} a ${MESES[d.getMonth()]} de ${d.getFullYear()}` : `hasta ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+  return { corte, corteTxt: `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`, corteCorto: d.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }), cubre };
+}
+const periodosAbiertos = () => S.config.periodos.filter(p => p.abierto).sort((a, b) => (a.vig >= S.config.vigenciaActual ? 0 : 1) - (b.vig >= S.config.vigenciaActual ? 0 : 1) || String(infoCorte(b).corte).localeCompare(String(infoCorte(a).corte)));
+const esExtemporaneo = p => !!p && p.vig < S.config.vigenciaActual;
 
 /* ---------- Cálculo del avance ---------- */
 function valorAnio(cod, y) {
@@ -828,6 +1092,7 @@ function validacionPrevia(ind, med, prev, evidencias, descripcion) {
     if (ind.tipo !== 'Disminuir' && b.meta && v > b.meta) out.push(['info', 'La medición supera la meta a 2030; el avance se calcula con tope de 100%.']);
   }
   if (!descripcion || descripcion.trim().length < 40) out.push(['error', 'Describa el avance y los logros del periodo (mínimo 40 caracteres).']);
+  else if (/\[[^\]]{2,}\]/.test(descripcion)) out.push(['error', 'La descripción todavía tiene texto de ejemplo entre corchetes [ ]. Reemplácelo con la información del periodo.']);
   if (!evidencias.length) out.push(['error', 'Adjunte al menos una evidencia (enlace al repositorio o archivo).']);
   evidencias.forEach((e, i) => {
     if (!e.nombre?.trim()) out.push(['error', `La evidencia ${i + 1} no tiene nombre.`]);
@@ -1375,7 +1640,7 @@ function fichaCaso(pdf, rep) {
   pdf.roundRect(flow.left + flow.w - bw, flow.y + 1, bw, 18, 9, { fill: ESTADO_COLOR[rep.estado] });
   pdf.text(est, flow.left + flow.w - bw / 2, flow.y + 13.2, { size: 8.5, font: 'B', color: '#FFFFFF', align: 'center' });
   flow.y += 30;
-  pdf.text(`Caso ${rep.id}  ·  ${per.nombre}  ·  Vigencia ${rep.vig}  ·  Generado: ${new Date().toLocaleString('es-CO')}`, flow.left, flow.y, { size: 8, color: '#4B5563' });
+  pdf.text(`Caso ${rep.id}  ·  ${per.nombre}${infoCorte(per) ? ' (corte ' + infoCorte(per).corteCorto + ')' : ''}  ·  Vigencia ${rep.vig}  ·  Generado: ${new Date().toLocaleString('es-CO')}`, flow.left, flow.y, { size: 8, color: '#4B5563' });
   flow.y += 8; pdf.line(flow.left, flow.y, flow.left + flow.w, flow.y, PAL.green, 1.4); flow.y += 14;
   const validada = rep.estado === 'Validado' && rep.medicionValidada != null;
   kpiBoxes(flow, [
@@ -1394,7 +1659,7 @@ function fichaCaso(pdf, rep) {
     ['Indicador', `${ind.cod} · ${ind.nombre}`],
     ['Descripción del indicador', ind.desc || '—'],
     ['Unidad responsable', rep.unidad],
-    ['Periodo de seguimiento', `${per.nombre} (${rep.tipoPer || per.tipo})`],
+    ['Periodo de seguimiento', `${per.nombre} (${rep.tipoPer || per.tipo})${infoCorte(per) ? ` · información de ${infoCorte(per).cubre}, con corte al ${infoCorte(per).corteTxt}` : ''}${esExtemporaneo(per) ? ' · reporte extemporáneo de una vigencia anterior' : ''}`],
     ['Reportado por', `${rep.reportadoPor} · enviado ${fechaHora(rep.fechaEnvio)}`]
   ]);
   flow.h2('2. Parámetros y cálculo del avance');
@@ -1768,19 +2033,6 @@ function renderPerfil() {
   sel.innerHTML = `<option value="oap">${OAP} (revisa y valida)</option><optgroup label="Unidad responsable (reporta)">${DEPENDENCIAS.filter(d => d !== OAP).map(d => `<option value="u:${esc(d)}">${esc(d)}</option>`).join('')}</optgroup>`;
   sel.value = esOAP() ? 'oap' : 'u:' + S.usuario.unidad;
 }
-function renderNav(r) {
-  const pend = S.reportes.filter(x => ['Enviado', 'En revisión'].includes(x.estado)).length;
-  const dev = S.reportes.filter(x => x.estado === 'Devuelto' && x.unidad === S.usuario.unidad).length;
-  const items = [
-    ['tablero', 'Tablero'], ['registrar', 'Registrar avance'],
-    ['reportes', esOAP() ? 'Bandeja de validación' : 'Mis reportes', esOAP() ? pend : dev],
-    ['matriz', 'Matriz de seguimiento'], ['evidencias', 'Repositorio de evidencias'],
-    ['informes', 'Informes y matriz'], ['parametros', 'Parámetros'], ['ayuda', 'Ayuda y metodología']
-  ];
-  $('#nav').innerHTML = items.map(([h, t, b]) => `<a href="#${h}" class="${r === h ? 'on' : ''}">${ICON[h]}<span>${t}</span>${b ? `<span class="badge">${b}</span>` : ''}</a>`).join('') +
-    `<div class="rolbox">Perfil activo<b>${esc(esOAP() ? OAP : S.usuario.unidad)}</b>${esOAP() ? 'Revisa evidencias, registra observaciones y valida.' : 'Registra avances y evidencias de sus indicadores.'}</div>`;
-}
-
 /* ===================== TABLERO ===================== */
 const vTablero = {
   html() {
@@ -1788,25 +2040,10 @@ const vTablero = {
     const cubiertos = new Set(reps.filter(r => r.estado !== 'Borrador').map(r => r.cod)).size;
     const semCnt = { verde: 0, amarillo: 0, rojo: 0 }; plan.indRes.forEach(x => semCnt[x.sem]++);
     const brecha = plan.global - plan.esperado;
-    let mia = '';
-    if (!esOAP()) {
-      const d = S.usuario.unidad; const inds = IND.filter(i => i.resp === d);
-      const ab = periodosAbiertos()[0];
-      const filas = inds.map(i => { const rp = ab ? S.reportes.find(r => r.cod === i.cod && r.periodo === ab.id) : null; return { i, rp, x: plan.indMap[i.cod] }; });
-      const pendientes = filas.filter(f => !f.rp || ['Borrador', 'Devuelto'].includes(f.rp.estado));
-      mia = `<div class="card" style="margin-bottom:16px">
-        <div class="page-head" style="margin-bottom:8px"><div><h2 style="margin:0">Mi dependencia: ${esc(d)}</h2><p>${inds.length} indicadores a cargo · ${ab ? `Periodo abierto: <b>${esc(ab.nombre)}</b> (cierra ${fechaCorta(ab.cierre + 'T12:00:00')})` : 'No hay periodos abiertos'}</p></div>
-        <a class="btn primary" href="#registrar">${ICON.registrar} Registrar avance</a></div>
-        ${pendientes.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Código</th><th>Indicador pendiente de reporte</th><th>Avance vigente</th><th>Estado en el periodo</th><th></th></tr></thead><tbody>
-        ${pendientes.slice(0, 8).map(f => `<tr><td>${f.i.cod}</td><td>${esc(f.i.nombre)}</td><td class="num">${pct(f.x.a, 0)}</td><td>${f.rp ? badgeEstado(f.rp.estado) : badgeEstado('Sin reporte')}</td><td class="right"><a class="btn sm" href="#registrar?${f.rp ? 'id=' + f.rp.id : 'cod=' + f.i.cod}">${f.rp?.estado === 'Devuelto' ? 'Corregir' : 'Reportar'}</a></td></tr>`).join('')}
-        </tbody></table></div>${pendientes.length > 8 ? `<p class="mini">Y ${pendientes.length - 8} indicadores más pendientes.</p>` : ''}` : '<div class="notice ok">Todos los indicadores de la dependencia tienen reporte enviado en el periodo abierto.</div>'}
-      </div>`;
-    }
     const act = S.reportes.flatMap(r => r.historial.map(h => ({ ...h, id: r.id, cod: r.cod, unidad: r.unidad }))).filter(h => esOAP() || h.unidad === S.usuario.unidad).sort((a, b) => b.f.localeCompare(a.f)).slice(0, 8);
     return `
     <div class="page-head"><div><h1>Tablero de seguimiento PDU 2020-2030</h1><p>Avance calculado con las mediciones validadas por la Oficina Asesora de Planeación.</p></div>
       <div class="filters" style="margin:0"><label>Vigencia<select id="tVig">${vigOptions(V)}</select></label></div></div>
-    ${mia}
     <div class="kpis">
       <div class="kpi main"><div class="l">Avance global del Plan a 2030</div><div class="v">${pct(plan.global, 1)}</div>
         <div class="track"><div class="fill" style="width:${plan.global * 100}%"></div><div class="mark" style="left:${plan.esperado * 100}%" title="Avance esperado"></div></div>
@@ -1849,175 +2086,271 @@ const vTablero = {
   }
 };
 
-/* ===================== REGISTRAR ===================== */
-function formVacio(periodo) { return { editId: null, periodo: periodo || periodosAbiertos()[0]?.id || '', cod: '', dep: esOAP() ? '' : S.usuario.unidad, buscar: '', medicion: '', descripcion: '', actividades: '', dificultades: '', fuente: '', evidencias: [] }; }
-function cargarEnForm(rep) {
-  UI.form = { _perfil: S.usuario.rol + S.usuario.unidad, editId: rep.id, periodo: rep.periodo, cod: rep.cod, dep: esOAP() ? (UI.form?.dep ?? '') : S.usuario.unidad, buscar: '', medicion: rep.medicion ?? '', descripcion: rep.descripcion, actividades: rep.actividades, dificultades: rep.dificultades, fuente: rep.fuente, evidencias: JSON.parse(JSON.stringify(rep.evidencias)) };
+/* ===================== REGISTRAR (asistente en 5 pasos) ===================== */
+const PASOS = ['Indicador', 'Medición', 'Descripción', 'Evidencias', 'Revisar y enviar'];
+function formVacio(periodo) {
+  return { step: 1, editId: null, periodo: periodo || periodosAbiertos()[0]?.id || '', cod: '', dep: esOAP() ? '' : S.usuario.unidad, buscar: '', filtro: 'pend', limite: 48,
+    medicion: '', descripcion: '', actividades: '', dificultades: '', fuente: '', evidencias: [], enviado: null, _perfil: S.usuario.rol + S.usuario.unidad };
+}
+function cargarEnForm(rep, step = 2) {
+  UI.form = { ...formVacio(rep.periodo), editId: rep.id, cod: rep.cod, step, medicion: rep.medicion ?? '', descripcion: rep.descripcion || '', actividades: rep.actividades || '', dificultades: rep.dificultades || '', fuente: rep.fuente || '', evidencias: JSON.parse(JSON.stringify(rep.evidencias || [])) };
 }
 function reporteExistente(cod, periodo) { return S.reportes.find(r => r.cod === cod && r.periodo === periodo); }
+
 const vRegistrar = {
   html() {
     const q = qs();
     if (!UI.form || UI.form._perfil !== S.usuario.rol + S.usuario.unidad) UI.form = formVacio();
-    UI.form._perfil = S.usuario.rol + S.usuario.unidad;
-    if (q.id) { const r = S.reportes.find(x => x.id === q.id); if (r) { if (!esOAP() && r.unidad !== S.usuario.unidad) toast('Ese reporte pertenece a otra dependencia.', 'warn'); else if (['Borrador', 'Devuelto'].includes(r.estado)) { cargarEnForm(r); UI.form._perfil = S.usuario.rol + S.usuario.unidad; } } history.replaceState(null, '', '#registrar'); }
-    if (q.cod && indByCod[q.cod]) { const ex = reporteExistente(q.cod, UI.form.periodo); if (ex && ['Borrador', 'Devuelto'].includes(ex.estado)) cargarEnForm(ex); else { UI.form = { ...formVacio(UI.form.periodo), cod: q.cod, _perfil: UI.form._perfil }; } history.replaceState(null, '', '#registrar'); }
+    if (UI.form.enviado && UI.form._mostrado) UI.form = { ...formVacio(UI.form.periodo), dep: UI.form.dep };
+    if (q.id || q.cod) {
+      const r = q.id ? S.reportes.find(x => x.id === q.id) : reporteExistente(q.cod, UI.form.periodo || periodosAbiertos()[0]?.id);
+      if (r && !esOAP() && r.unidad !== S.usuario.unidad) toast('Ese reporte pertenece a otra dependencia.', 'warn');
+      else if (r && ['Borrador', 'Devuelto'].includes(r.estado)) cargarEnForm(r);
+      else if (r) { setTimeout(() => abrirDetalle(r.id), 50); }
+      else if (q.cod && indByCod[q.cod]) { UI.form = { ...formVacio(UI.form.periodo), cod: q.cod, step: 2 }; }
+      history.replaceState(null, '', '#registrar');
+    }
     const F = UI.form; const ab = periodosAbiertos();
-    if (!ab.length) return `<div class="page-head"><div><h1>Registrar avance</h1></div></div><div class="notice warn">No hay periodos de seguimiento abiertos. ${esOAP() ? 'Abra un periodo en <a href="#parametros">Parámetros</a>.' : 'La Oficina Asesora de Planeación debe abrir un periodo de seguimiento.'}</div>`;
+    if (F.enviado) return this.exito();
+    if (!ab.length) return `<div class="page-head"><div><h1>Registrar avance</h1></div></div><div class="card empty">${ICON.cal}<p><b>No hay periodos de reporte abiertos.</b><br>${esOAP() ? 'Abra un periodo en <a href="#parametros">Parámetros</a>.' : 'La Oficina Asesora de Planeación abrirá el próximo periodo de seguimiento.'}</p></div>`;
     if (!ab.find(p => p.id === F.periodo)) F.periodo = ab[0].id;
     return `
-    <div class="page-head"><div><h1>Registrar avance de indicadores</h1><p>${esOAP() ? 'Como OAP puede registrar en nombre de cualquier dependencia.' : `Dependencia: <b>${esc(S.usuario.unidad)}</b>.`} Los campos con * son obligatorios.</p></div>
+    <div class="page-head"><div><h1>Registrar avance</h1><p>Complete los 5 pasos. Puede guardar un borrador en cualquier momento y continuar después.</p></div>
       ${F.editId ? `<span class="pill st-Borrador">Editando ${esc(F.editId)}</span>` : ''}</div>
-    <div class="reg">
-      <div class="card">
-        <h3>1. Periodo e indicador</h3>
-        <div class="fgrid">
-          <label class="f ${esOAP() ? '' : 'full'}">Periodo de seguimiento *<select id="fPer">${ab.map(p => `<option value="${p.id}" ${p.id === F.periodo ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></label>
-          ${esOAP() ? `<label class="f">Dependencia responsable<select id="fDep"><option value="">Todas</option>${DEPENDENCIAS.map(d => `<option ${d === F.dep ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></label>` : ''}
-          <label class="f full">Buscar indicador<input type="search" id="fBuscar" placeholder="Código o palabra clave" value="${esc(F.buscar)}"></label>
-          <label class="f full">Indicador *<select id="fInd"></select></label>
-        </div>
-        <div id="fichaInd"></div>
-      </div>
-      <div class="card" id="formCard"></div>
-    </div>`;
+    <div id="perBanner"></div>
+    <div class="stepper" id="stepper"></div>
+    <div id="wizBody"></div>
+    <div class="wiz-nav" id="wizNav"></div>`;
   },
   bind() {
-    if (!$('#fInd')) return;
-    const fillInd = () => {
-      const F = UI.form;
-      const q = F.buscar.trim().toLowerCase();
-      const list = IND.filter(i => (!F.dep || i.resp === F.dep) && (!q || i.cod.includes(q) || i.nombre.toLowerCase().includes(q)));
-      const opts = COMP.map(c => { const li = list.filter(i => i.c === c.id); if (!li.length) return ''; return `<optgroup label="${esc(c.id + '. ' + c.corto)}">${li.map(i => { const ex = reporteExistente(i.cod, F.periodo); return `<option value="${i.cod}" ${i.cod === F.cod ? 'selected' : ''}>${i.cod} · ${esc(i.nombre.length > 95 ? i.nombre.slice(0, 92) + '…' : i.nombre)}${ex ? ' — ' + ex.estado : ''}</option>`; }).join('')}</optgroup>`; }).join('');
-      $('#fInd').innerHTML = `<option value="">— Seleccione (${list.length} disponibles) —</option>` + opts;
-      if (F.cod && !list.find(i => i.cod === F.cod)) { /* mantener selección fuera de filtro */ const i = indByCod[F.cod]; $('#fInd').insertAdjacentHTML('afterbegin', `<option value="${i.cod}" selected>${i.cod} · ${esc(i.nombre.slice(0, 92))}</option>`); }
+    if (UI.form.enviado) { this.bindExito(); return; }
+    if (!$('#wizBody')) return;
+    this.paso();
+  },
+  /* ---- validez de cada paso ---- */
+  valido(n) {
+    const F = UI.form; const ind = indByCod[F.cod];
+    if (n === 1) { if (!ind) return 'Seleccione un indicador.'; const ex = reporteExistente(F.cod, F.periodo); if (ex && !['Borrador', 'Devuelto'].includes(ex.estado) && ex.id !== F.editId) return 'Ese indicador ya tiene un reporte enviado en este periodo.'; return ''; }
+    if (n === 2) { const e = this.msgsMedicion().find(x => x[0] === 'error'); return e ? e[1] : ''; }
+    if (n === 3) return F.descripcion.trim().length < 40 ? 'Describa el avance con al menos 40 caracteres.' : /\[[^\]]{2,}\]/.test(F.descripcion) ? 'Reemplace el texto entre corchetes [ ] con la información del periodo.' : '';
+    if (n === 4) { if (!F.evidencias.length) return 'Agregue al menos una evidencia.'; const i = F.evidencias.findIndex(e => !e.nombre?.trim() || (!e.url?.trim() && !e.archivo)); return i >= 0 ? `Complete el nombre y el enlace (o archivo) de la evidencia ${i + 1}.` : ''; }
+    return '';
+  },
+  maxPaso() { for (let n = 1; n <= 4; n++) if (this.valido(n)) return n; return 5; },
+  prevVal() { const F = UI.form; const per = periodoById(F.periodo); return metricasReporte({ id: F.editId || '__nuevo__', cod: F.cod, vig: per.vig, estado: 'Borrador', medicion: F.medicion }, F.medicion === '' ? null : Number(F.medicion)); },
+  msgsMedicion() { const F = UI.form; if (!F.cod) return []; const m = this.prevVal(); return validacionPrevia(indByCod[F.cod], F.medicion, m.prev, [{ nombre: 'x', url: 'https://x' }], 'x'.repeat(60)).filter(x => x[0] !== 'ok'); },
+  ir(n) { UI.form.step = n; this.paso(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  banner() {
+    const F = UI.form; const ab = periodosAbiertos(); const per = periodoById(F.periodo); const ic = infoCorte(per); const ip = infoPeriodo(per);
+    const bloqueado = !!(F.cod || F.editId);
+    $('#perBanner').innerHTML = `<div class="perbanner">
+      <div class="pb-ic">${ICON.cal}</div>
+      <div class="pb-main"><span class="pb-k">Está reportando para el periodo</span>
+        <div class="pb-t">${esc(per.nombre)}${esExtemporaneo(per) ? ' <span class="pill st-Devuelto" style="vertical-align:middle">Extemporáneo</span>' : ''}</div>
+        <div class="pb-d">Información de <b>${ic.cubre}</b> · con corte al <b>${ic.corteTxt}</b></div></div>
+      <div class="pb-side"><div><span>Vigencia</span><b>${per.vig}</b></div><div><span>Tipo de corte</span><b>${per.tipo}</b></div><div><span>Plazo para reportar</span><b>${fechaCorta(per.cierre + 'T12:00:00')}</b>${ip.vencido ? '<small style="color:var(--bad)">Plazo vencido</small>' : `<small>${ip.dias} ${ip.dias === 1 ? 'día restante' : 'días restantes'}</small>`}</div></div>
+      ${esExtemporaneo(per) ? `<div class="pb-ext">${ICON.alert}<span><b>Vigencia anterior (${per.vig}).</b> La OAP abrió este periodo para reportes extemporáneos o ajustes. Cuando se valide, el dato reemplazará el valor de ${per.vig} en la matriz.</span></div>` : ''}
+      ${ab.length > 1 ? `<div class="pb-sel"><span class="pb-k">Periodos abiertos</span><div class="seg">${ab.map(p => `<button type="button" class="${p.id === F.periodo ? 'on' : ''}" data-per="${p.id}" ${bloqueado && p.id !== F.periodo ? 'disabled title="Para cambiar de periodo, vuelva al paso 1"' : ''}>${esc(p.nombre)}${esExtemporaneo(p) ? ' · extemporáneo' : ''}</button>`).join('')}</div></div>` : ''}
+    </div>`;
+    $$('#perBanner [data-per]').forEach(b => b.onclick = () => { if (b.dataset.per === UI.form.periodo) return; const keep = { dep: UI.form.dep, buscar: UI.form.buscar, filtro: UI.form.filtro }; UI.form = { ...formVacio(b.dataset.per), ...keep }; toast(`Ahora reporta para: ${periodoById(b.dataset.per).nombre}`); this.paso(); });
+  },
+  paso() {
+    const F = UI.form; const max = this.maxPaso();
+    this.banner();
+    if (F.step > max) F.step = max;
+    $('#stepper').innerHTML = PASOS.map((p, i) => { const n = i + 1; const cls = n === F.step ? 'now' : n < F.step || (n < max && n !== F.step) ? 'done' : ''; return `<button type="button" class="st ${cls}" data-go="${n}" ${n <= max ? '' : 'disabled'}><span class="c">${cls === 'done' ? ICON.check.replace('<svg', '<svg width="14" height="14"') : n}</span><span class="lb">${p}</span></button>`; }).join('');
+    $$('#stepper [data-go]').forEach(b => b.onclick = () => { const n = +b.dataset.go; if (n <= this.maxPaso()) this.ir(n); });
+    this['p' + F.step]();
+    const err = F.step < 5 ? this.valido(F.step) : '';
+    $('#wizNav').innerHTML = `<div>${F.step > 1 ? `<button class="btn" id="wBack">${ICON.back} Atrás</button>` : ''}</div>
+      <div class="wiz-mid"><span class="mini">Paso ${F.step} de 5 · <b>${esc(periodoById(F.periodo).nombre)}</b></span>${F.cod ? `<button class="btn ghost sm" id="wDraft">${ICON.save} Guardar borrador</button>` : ''}</div>
+      <div>${F.step < 5 ? `<button class="btn primary" id="wNext" ${F.step === 1 && !F.cod ? 'disabled' : ''}>Siguiente ${ICON.arrow}</button>` : `<button class="btn success" id="wSend">${ICON.send} Enviar a la OAP</button>`}</div>`;
+    if ($('#wBack')) $('#wBack').onclick = () => this.ir(F.step - 1);
+    if ($('#wDraft')) $('#wDraft').onclick = () => this.guardar('Borrador');
+    if ($('#wNext')) $('#wNext').onclick = () => { const e = this.valido(F.step); if (e) { toast(e, 'error'); const m = $('#stepErr'); if (m) { m.textContent = e; m.hidden = false; } return; } this.ir(F.step + 1); };
+    if ($('#wSend')) $('#wSend').onclick = () => this.guardar('Enviado');
+    void err;
+  },
+  /* ---- Paso 1: indicador ---- */
+  p1() {
+    const F = UI.form; const per = periodoById(F.periodo);
+    const base = IND.filter(i => !F.dep || i.resp === F.dep);
+    const cnt = { pend: 0, borr: 0, env: 0 };
+    base.forEach(i => { const r = reporteExistente(i.cod, F.periodo); if (!r) cnt.pend++; else if (['Borrador', 'Devuelto'].includes(r.estado)) cnt.borr++; else cnt.env++; });
+    $('#wizBody').innerHTML = `<div class="card wiz-card">
+      <p class="q">¿Qué indicador va a reportar?</p><p class="qd">Elija una tarjeta para continuar. El estado de cada tarjeta corresponde al periodo <b>${esc(per.nombre)}</b>; los que ya tienen reporte enviado aparecen con candado.</p>
+      <div class="filters">
+        <label class="grow">Buscar<div class="search">${ICON.search}<input type="search" id="fBuscar" placeholder="Escriba un código o una palabra, por ejemplo: acreditación" value="${esc(F.buscar)}"></div></label>
+        ${esOAP() ? `<label>Dependencia responsable<select id="fDep"><option value="">Todas las dependencias</option>${DEPENDENCIAS.map(d => `<option ${d === F.dep ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></label>` : ''}
+      </div>
+      <div class="chips">${[['pend', 'Pendientes', cnt.pend], ['borr', 'Borradores y devueltos', cnt.borr], ['env', 'Ya enviados', cnt.env], ['todos', 'Todos', base.length]].map(([k, t, n]) => `<button class="chip ${F.filtro === k ? 'on' : ''}" data-fil="${k}">${t}<b>${n}</b></button>`).join('')}</div>
+      <div id="iGrid"></div></div>`;
+    const grid = () => {
+      const q = F.buscar.trim().toLowerCase(); const plan = calcPlan(per.vig);
+      const list = base.filter(i => {
+        const r = reporteExistente(i.cod, F.periodo);
+        const okF = F.filtro === 'todos' || (F.filtro === 'pend' && !r) || (F.filtro === 'borr' && r && ['Borrador', 'Devuelto'].includes(r.estado)) || (F.filtro === 'env' && r && !['Borrador', 'Devuelto'].includes(r.estado));
+        return okF && (!q || i.cod.includes(q) || i.nombre.toLowerCase().includes(q) || i.resp.toLowerCase().includes(q));
+      });
+      $('#iGrid').innerHTML = list.length ? `<div class="igrid">${list.slice(0, F.limite).map(i => icardHTML(i, reporteExistente(i.cod, F.periodo), plan.indMap[i.cod], esOAP() ? `<div class="resp">${esc(i.resp)}</div>` : '')).join('')}</div>${list.length > F.limite ? `<div style="text-align:center;margin-top:14px"><button class="btn" id="iMore">Mostrar más (${list.length - F.limite} restantes)</button></div>` : ''}`
+        : `<div class="empty">${ICON.search}<p>No hay indicadores con este filtro.${F.filtro !== 'todos' ? ' <button class="linkbtn" id="iTodos">Ver todos</button>' : ''}</p></div>`;
+      $$('#iGrid .icard').forEach(b => b.onclick = () => this.elegir(b.dataset.cod));
+      if ($('#iMore')) $('#iMore').onclick = () => { F.limite += 48; grid(); };
+      if ($('#iTodos')) $('#iTodos').onclick = () => { F.filtro = 'todos'; this.paso(); };
     };
-    fillInd(); this.ficha(); this.formulario();
-    $('#fPer').onchange = e => { UI.form.periodo = e.target.value; this.seleccionar(UI.form.cod, true); fillInd(); };
-    if ($('#fDep')) $('#fDep').onchange = e => { UI.form.dep = e.target.value; fillInd(); };
-    $('#fBuscar').oninput = e => { UI.form.buscar = e.target.value; fillInd(); };
-    $('#fInd').onchange = e => this.seleccionar(e.target.value);
+    grid();
+    $('#fBuscar').oninput = e => { F.buscar = e.target.value; F.limite = 48; grid(); };
+    if ($('#fDep')) $('#fDep').onchange = e => { F.dep = e.target.value; this.paso(); };
+    $$('[data-fil]').forEach(b => b.onclick = () => { F.filtro = b.dataset.fil; F.limite = 48; this.paso(); });
   },
-  seleccionar(cod, cambioPeriodo) {
-    const F = UI.form;
-    const ex = cod ? reporteExistente(cod, F.periodo) : null;
-    if (ex && ['Borrador', 'Devuelto'].includes(ex.estado) && (esOAP() || ex.unidad === S.usuario.unidad)) { const keep = { dep: F.dep, buscar: F.buscar, _perfil: F._perfil }; cargarEnForm(ex); Object.assign(UI.form, keep); toast(`Se cargó el reporte ${ex.id} (${ex.estado}) para edición.`); }
-    else if (F.editId || cambioPeriodo || F.cod !== cod) { const keep = { dep: F.dep, buscar: F.buscar, _perfil: F._perfil, periodo: F.periodo }; UI.form = { ...formVacio(F.periodo), ...keep, cod }; }
-    this.ficha(); this.formulario();
+  elegir(cod) {
+    const F = UI.form; const ex = reporteExistente(cod, F.periodo);
+    if (ex && !['Borrador', 'Devuelto'].includes(ex.estado)) { abrirDetalle(ex.id); return; }
+    if (ex && !esOAP() && ex.unidad !== S.usuario.unidad) { toast('Ese indicador pertenece a otra dependencia.', 'warn'); return; }
+    const keep = { dep: F.dep, buscar: F.buscar, filtro: F.filtro };
+    if (ex) { cargarEnForm(ex); toast(`Se abrió el reporte ${ex.id} (${ex.estado}) para continuar.`); }
+    else UI.form = { ...formVacio(F.periodo), cod, step: 2 };
+    Object.assign(UI.form, keep);
+    this.ir(2);
   },
-  ficha() {
-    const F = UI.form; const el = $('#fichaInd'); if (!el) return;
-    if (!F.cod) { el.innerHTML = '<div class="ficha muted">Seleccione un indicador para ver su ficha técnica, la serie histórica y el último valor validado.</div>'; return; }
-    const ind = indByCod[F.cod], b = S.ind[F.cod], c = compById[ind.c];
-    const per = periodoById(F.periodo); const vv = valorVigente(F.cod, per.vig);
+  /* ---- Paso 2: medición ---- */
+  fichaHTML() {
+    const F = UI.form; const ind = indByCod[F.cod], b = S.ind[F.cod], c = compById[ind.c]; const per = periodoById(F.periodo); const vv = valorVigente(F.cod, per.vig);
     const labels = ['LB', ...HIST.map(String)], vals = [b.lb, ...HIST.map(y => valorAnio(F.cod, y))];
-    const vPer = valorAnio(F.cod, per.vig); if (per.vig > 2025) { labels.push(String(per.vig)); vals.push(vPer); }
     const mx = Math.max(b.meta, ...vals.map(v => v ?? 0)) * 1.15 || 1;
-    el.innerHTML = `<div class="ficha"><span class="tag" style="background:${c.color}">Compromiso ${c.id} · ${esc(c.corto)}</span>
-      <div style="font-weight:700;font-size:14.5px">${ind.cod} · ${esc(ind.nombre)}</div>
-      <dl><dt>Prioridad</dt><dd>${ind.p} ${esc(priById[ind.p].nombre)}</dd><dt>Iniciativa</dt><dd>${ind.ini} ${esc(iniById[ind.ini].nombre)}</dd>
-      <dt>Responsable</dt><dd>${esc(ind.resp)}</dd><dt>Tipo / unidad</dt><dd>${esc(ind.tipo)} · ${esc(ind.unidad)}</dd>
+    return `<div class="ficha"><span class="tag" style="background:${c.color}">Compromiso ${c.id} · ${esc(c.corto)}</span>
+      <div class="fn">${ind.cod} · ${esc(ind.nombre)}</div>
+      <dl><dt>Responsable</dt><dd>${esc(ind.resp)}</dd><dt>Tipo ${tip('Indica cómo se cuenta el valor: acumulado desde la línea base, capacidad instalada, valor que se mantiene, cumplimiento único (0 o 1) o reducción.')}</dt><dd>${esc(ind.tipo)} · ${esc(ind.unidad)}</dd>
       <dt>Línea base</dt><dd>${num(b.lb)}</dd><dt>Meta 2030</dt><dd><b>${num(b.meta)}</b></dd>
-      <dt>Último validado</dt><dd>${num(vv.v)} (${vv.y === 2020 ? 'línea base' : vv.y}) · avance ${pct(avanceInd(ind, vv.v), 1)}</dd></dl>
-      <div class="spark" title="Serie del indicador (datos ficticios)"><div class="meta" style="bottom:${b.meta / mx * 100}%" title="Meta 2030"></div>${vals.map((v, i) => `<div class="b ${i === vals.length - 1 && per.vig > 2025 ? 'cur' : ''}" style="height:${(v ?? 0) / mx * 100}%"><span>${v == null ? 's.d.' : num(v)}</span></div>`).join('')}</div>
+      <dt>Último validado</dt><dd>${num(vv.v)} <small>(${vv.y === 2020 ? 'línea base' : vv.y})</small></dd></dl>
+      <div class="spark"><div class="meta" style="bottom:${b.meta / mx * 100}%" title="Meta 2030"></div>${vals.map(v => `<div class="b" style="height:${(v ?? 0) / mx * 100}%"><span>${v == null ? 's.d.' : num(v)}</span></div>`).join('')}</div>
       <div class="spark-l">${labels.map(l => `<div>${l}</div>`).join('')}</div>
-      <p class="mini" style="margin:8px 0 0"><b>Cómo reportar:</b> ${esc(AYUDA_TIPO[ind.tipo])}</p>
-      ${ind.desc ? `<p class="mini" style="margin:6px 0 0">${esc(ind.desc)}</p>` : ''}</div>`;
+      ${ind.desc ? `<details class="mt"><summary class="mini" style="cursor:pointer">¿Qué mide este indicador?</summary><p class="mini">${esc(ind.desc)}</p></details>` : ''}</div>`;
   },
-  formulario() {
-    const F = UI.form; const el = $('#formCard'); if (!el) return;
-    if (!F.cod) { el.innerHTML = '<h3>2. Medición, descripción y evidencias</h3><div class="empty">Seleccione el periodo y el indicador para registrar el avance.</div>'; return; }
-    const ex = reporteExistente(F.cod, F.periodo);
-    if (ex && !['Borrador', 'Devuelto'].includes(ex.estado)) {
-      el.innerHTML = `<h3>2. Medición, descripción y evidencias</h3><div class="notice info">Este indicador ya tiene el reporte <b>${ex.id}</b> en estado ${badgeEstado(ex.estado)} para el periodo seleccionado. ${ex.estado === 'Validado' ? 'La medición ya fue validada por la OAP.' : 'Está en manos de la OAP; podrá corregirlo si se lo devuelven.'}</div><div class="actions"><button class="btn" data-det="${ex.id}">Ver reporte</button><button class="btn" data-pdf="${ex.id}">${ICON.pdf} Ficha PDF</button></div>`;
-      $$('[data-det]', el).forEach(b => b.onclick = () => abrirDetalle(b.dataset.det)); $$('[data-pdf]', el).forEach(b => b.onclick = () => pdfCaso(S.reportes.find(r => r.id === b.dataset.pdf)));
-      return;
-    }
-    if (ex && !esOAP() && ex.unidad !== S.usuario.unidad) { el.innerHTML = '<div class="notice warn">Este indicador pertenece a otra dependencia.</div>'; return; }
-    const ind = indByCod[F.cod];
-    const rep = ex || null;
-    el.innerHTML = `
-      ${rep?.estado === 'Devuelto' ? `<div class="notice bad"><b>Reporte devuelto por la OAP.</b> ${esc(rep.observaciones)}</div>` : ''}
-      <h3>2. Medición del periodo</h3>
-      <div class="fgrid">
-        <label class="f">Medición al corte *<input type="number" step="any" id="fMed" value="${esc(F.medicion)}" placeholder="${ind.tipo === 'Cumplimiento único' ? '0 o 1' : 'Valor en ' + esc(ind.unidad.toLowerCase())}"><small>${esc(ind.unidad)} · ${esc(ind.tipo)}</small></label>
-        <label class="f">Fuente del dato<input type="text" id="fFuente" value="${esc(F.fuente)}" placeholder="Sistema o registro de origen"></label>
-      </div>
-      <div class="calc" id="calcPrev"></div>
-      <h3>3. Descripción del avance</h3>
-      <label class="f">Descripción del avance y logros del periodo *<textarea id="fDesc" rows="4" placeholder="Qué se logró, cómo se calculó el dato y qué lo soporta">${esc(F.descripcion)}</textarea></label>
-      <div class="fgrid" style="margin-top:12px">
-        <label class="f">Actividades realizadas<textarea id="fAct" rows="3">${esc(F.actividades)}</textarea></label>
-        <label class="f">Dificultades o alertas<textarea id="fDif" rows="3">${esc(F.dificultades)}</textarea></label>
-      </div>
-      <h3>4. Evidencias y soportes *</h3>
-      <p class="mini" style="margin-top:-4px">Registre el enlace al repositorio documental y, si desea, seleccione el archivo: el prototipo solo guarda el nombre, el tamaño y la huella SHA-256 (el archivo no se almacena).</p>
-      <div id="evidList"></div>
-      <button class="btn ghost" id="addEvid" type="button">+ Agregar evidencia</button>
-      <h3>5. Validación previa automática</h3>
-      <ul class="vp" id="valPrev"></ul>
-      <div class="actions"><button class="btn" id="btnLimpiar" type="button">Limpiar</button><button class="btn" id="btnBorrador" type="button">Guardar borrador</button><button class="btn primary" id="btnEnviar" type="button">Enviar a la OAP</button></div>`;
-    const upd = () => { this.calc(); this.valPrev(); };
-    $('#fMed').oninput = e => { F.medicion = e.target.value; upd(); };
+  p2() {
+    const F = UI.form; const ind = indByCod[F.cod];
+    const cu = ind.tipo === 'Cumplimiento único';
+    $('#wizBody').innerHTML = `<div class="reg">
+      <div class="card">${this.fichaHTML()}</div>
+      <div class="card wiz-card">
+        ${this.notaDevuelto()}
+        <p class="q">¿Cuál es el valor del indicador con corte al ${infoCorte(periodoById(F.periodo)).corteTxt}?</p><p class="qd">${esc(AYUDA_TIPO[ind.tipo])}</p>
+        ${cu ? `<div class="opts"><button type="button" class="opt ${String(F.medicion) === '1' ? 'on' : ''}" data-v="1"><b>✓ Cumplido</b><small>El producto está terminado y aprobado (valor 1).</small></button><button type="button" class="opt ${String(F.medicion) === '0' ? 'on' : ''}" data-v="0"><b>Aún no cumplido</b><small>Sigue en ejecución (valor 0).</small></button></div>`
+        : `<div class="bignum"><input type="number" step="any" inputmode="decimal" id="fMed" value="${esc(F.medicion)}" placeholder="0" aria-label="Medición"><span>${esc(ind.unidad)}</span></div>`}
+        <div id="medMsgs"></div>
+        <div class="calc" id="calcPrev"></div>
+        <label class="f mt">Fuente del dato <small>(opcional)</small><input type="text" id="fFuente" value="${esc(F.fuente)}" placeholder="Sistema o registro de donde sale el dato"></label>
+      </div></div>`;
+    const upd = () => { this.calc(); this.medMsgs(); const n = $('#wNext'); if (n) n.disabled = false; };
+    if (cu) $$('.opt').forEach(b => b.onclick = () => { F.medicion = b.dataset.v; $$('.opt').forEach(o => o.classList.toggle('on', o === b)); upd(); });
+    else { $('#fMed').oninput = e => { F.medicion = e.target.value; upd(); }; setTimeout(() => $('#fMed')?.focus(), 50); }
     $('#fFuente').oninput = e => F.fuente = e.target.value;
-    $('#fDesc').oninput = e => { F.descripcion = e.target.value; this.valPrev(); };
-    $('#fAct').oninput = e => F.actividades = e.target.value;
-    $('#fDif').oninput = e => F.dificultades = e.target.value;
-    $('#addEvid').onclick = () => { F.evidencias.push({ id: uid(), nombre: '', tipo: TIPOS_EVID[1], repo: REPOS[0], url: '', archivo: null }); this.evid(); this.valPrev(); const ins = $$('#evidList .ev'); ins[ins.length - 1]?.querySelector('input')?.focus(); };
-    $('#btnLimpiar').onclick = () => { if (confirm('¿Limpiar el formulario? Los cambios no guardados se perderán.')) { UI.form = { ...formVacio(F.periodo), dep: F.dep, _perfil: F._perfil }; render(); } };
-    $('#btnBorrador').onclick = () => this.guardar('Borrador');
-    $('#btnEnviar').onclick = () => this.guardar('Enviado');
-    this.evid(); upd();
+    this.calc(); this.medMsgs();
   },
-  prevVal() { const F = UI.form; const per = periodoById(F.periodo); const tmp = { id: F.editId || '__nuevo__', cod: F.cod, vig: per.vig, estado: 'Borrador', medicion: F.medicion }; return metricasReporte(tmp, F.medicion === '' ? null : Number(F.medicion)); },
+  notaDevuelto() { const F = UI.form; const r = F.editId && S.reportes.find(x => x.id === F.editId); return r?.estado === 'Devuelto' ? `<div class="notice bad"><b>Observación de la OAP:</b> ${esc(r.observaciones)}</div>` : ''; },
+  medMsgs() {
+    const el = $('#medMsgs'); if (!el) return; const F = UI.form;
+    if (F.medicion === '') { el.innerHTML = ''; return; }
+    const ic = { info: 'i', alerta: '!', error: '×' };
+    const ms = this.msgsMedicion();
+    el.innerHTML = ms.length ? `<ul class="vp" style="margin-top:12px">${ms.map(([lv, msg]) => `<li class="${lv}"><b>${ic[lv]}</b><span>${esc(msg)}</span></li>`).join('')}</ul>` : `<ul class="vp" style="margin-top:12px"><li class="ok"><b>✓</b><span>El valor es coherente con el tipo de indicador.</span></li></ul>`;
+  },
   calc() {
     const F = UI.form; const el = $('#calcPrev'); if (!el) return;
     const m = this.prevVal(); const has = F.medicion !== '' && !isNaN(Number(F.medicion));
-    el.innerHTML = `<div><div class="l">Último validado (${m.prevY === 2020 ? 'LB' : m.prevY})</div><div class="v">${num(m.prev)}</div><div class="mini">avance ${pct(m.aPrev, 1)}</div></div>
-      <div><div class="l">Avance a 2030</div><div class="v" style="color:var(--green)">${has ? pct(m.a, 1) : '—'}</div><div class="mini">${has ? semHTML(m.sem) : 'Ingrese la medición'}</div></div>
-      <div><div class="l">Variación</div><div class="v">${has && m.variacion != null ? pct(m.variacion, 1) : '—'}</div><div class="mini">frente al último validado</div></div>
-      <div><div class="l">Aporte al Plan</div><div class="v">${has ? pts(m.contribGlobal) : '—'}</div><div class="mini">${has ? (m.deltaGlobal >= 0 ? '+' : '') + pts(m.deltaGlobal) + ' pts en el periodo' : 'puntos del avance global'}</div></div>`;
+    el.innerHTML = `<div><div class="l">Valor anterior ${tip('Último dato aprobado por la OAP para este indicador. Sirve de referencia para comparar.')}</div><div class="v">${num(m.prev)}</div><div class="mini">${m.prevY === 2020 ? 'línea base' : m.prevY} · avance ${pct(m.aPrev, 0)}</div></div>
+      <div><div class="l">Avance a 2030 ${tip('Qué tan cerca está el indicador de su meta 2030 con el valor que reporta (máximo 100%).')}</div><div class="v" style="color:var(--green)">${has ? pct(m.a, 1) : '—'}</div><div class="mini">${has ? semHTML(m.sem) : 'escriba el valor'}</div></div>
+      <div><div class="l">Variación ${tip('Cambio frente al último valor validado. Variaciones muy grandes deben explicarse.')}</div><div class="v">${has && m.variacion != null ? (m.variacion >= 0 ? '+' : '') + pct(m.variacion, 0) : '—'}</div><div class="mini">vs. último validado</div></div>
+      <div><div class="l">Suma al Plan ${tip('Puntos que este indicador aporta al avance global del Plan, según su peso. Entre paréntesis, lo que suma en este periodo.')}</div><div class="v">${has ? pts(m.contribGlobal) : '—'}</div><div class="mini">${has ? `pts (${m.deltaGlobal >= 0 ? '+' : ''}${pts(m.deltaGlobal)} ahora)` : 'puntos'}</div></div>`;
   },
-  valPrev() {
-    const F = UI.form; const el = $('#valPrev'); if (!el) return;
-    const m = this.prevVal();
-    const vp = validacionPrevia(indByCod[F.cod], F.medicion, m.prev, F.evidencias, F.descripcion);
-    const ic = { ok: '✓', info: 'i', alerta: '!', error: '×' };
-    el.innerHTML = vp.map(([lv, msg]) => `<li class="${lv}"><b>${ic[lv]}</b><span>${esc(msg)}</span></li>`).join('');
-    return vp;
+  /* ---- Paso 3: descripción ---- */
+  p3() {
+    const F = UI.form;
+    $('#wizBody').innerHTML = `<div class="card wiz-card">${this.notaDevuelto()}
+      <p class="q">Cuente qué se logró de ${infoCorte(periodoById(F.periodo)).cubre}</p><p class="qd">Escriba como si se lo explicara a alguien de otra dependencia.</p>
+      <div class="tipbox">${ICON.spark}<div><b>Una buena descripción responde:</b> ¿Qué se logró? · ¿Cómo se obtuvo el dato? · ¿Qué soporte lo respalda?<br><button class="linkbtn" id="usarEj" type="button">Usar un ejemplo como punto de partida</button></div></div>
+      <label class="f mt">Descripción del avance y logros *<textarea id="fDesc" rows="6" placeholder="Ej.: En el periodo se graduaron 120 estudiantes del programa…">${esc(F.descripcion)}</textarea><div class="counter" id="cnt"></div></label>
+      <div class="fgrid mt"><label class="f">Actividades realizadas <small>(opcional)</small><textarea id="fAct" rows="3" placeholder="Principales acciones del periodo">${esc(F.actividades)}</textarea></label>
+      <label class="f">Dificultades o alertas <small>(opcional)</small><textarea id="fDif" rows="3" placeholder="¿Algo retrasó el avance?">${esc(F.dificultades)}</textarea></label></div></div>`;
+    const cnt = () => { const n = F.descripcion.trim().length; const ph = /\[[^\]]{2,}\]/.test(F.descripcion); $('#cnt').className = 'counter' + (n >= 40 && !ph ? ' ok' : ''); $('#cnt').textContent = ph ? 'Reemplace el texto entre corchetes [ ]' : n >= 40 ? `✓ ${n} caracteres` : `${n} / 40 caracteres mínimos`; };
+    $('#fDesc').oninput = e => { F.descripcion = e.target.value; cnt(); };
+    $('#fAct').oninput = e => F.actividades = e.target.value;
+    $('#fDif').oninput = e => F.dificultades = e.target.value;
+    $('#usarEj').onclick = () => {
+      if (F.descripcion.trim() && !confirm('¿Reemplazar el texto actual por el ejemplo?')) return;
+      const ind = indByCod[F.cod]; const per = periodoById(F.periodo);
+      F.descripcion = `Entre ${infoCorte(per).cubre} (${per.nombre}) el indicador «${ind.nombre}» alcanzó un valor de ${num(Number(F.medicion))} (${ind.unidad.toLowerCase()}). El dato se obtuvo de [fuente del dato] y se verificó con [soporte]. Los principales logros fueron: [logro 1] y [logro 2].`;
+      $('#fDesc').value = F.descripcion; cnt(); $('#fDesc').focus();
+      toast('Reemplace el texto entre corchetes con la información real del periodo (de prueba).');
+    };
+    cnt(); setTimeout(() => $('#fDesc')?.focus(), 50);
+  },
+  /* ---- Paso 4: evidencias ---- */
+  p4() {
+    $('#wizBody').innerHTML = `<div class="card wiz-card">${this.notaDevuelto()}
+      <p class="q">Agregue los soportes que respaldan el dato del ${esc(periodoById(UI.form.periodo).nombre)}</p><p class="qd">Registre el enlace al repositorio donde está el documento. Si selecciona un archivo, solo se guarda su nombre, tamaño y huella digital: el archivo no se sube a ninguna parte.</p>
+      <div id="evidList"></div></div>`;
+    this.evid();
   },
   evid() {
     const F = UI.form; const el = $('#evidList'); if (!el) return;
-    if (!F.evidencias.length) { el.innerHTML = '<div class="notice warn" style="margin-top:0">Aún no hay evidencias. Agregue al menos una.</div>'; return; }
-    el.innerHTML = F.evidencias.map((e, i) => `<div class="ev" data-i="${i}">
-      <div class="top"><span>Evidencia ${i + 1}</span><button class="btn sm danger" data-del="${i}" type="button">Quitar</button></div>
-      <div class="grid4">
-        <label class="f">Nombre del soporte *<input type="text" data-k="nombre" value="${esc(e.nombre)}" placeholder="Ej.: Informe técnico del periodo"></label>
-        <label class="f">Tipo<select data-k="tipo">${TIPOS_EVID.map(t => `<option ${t === e.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-        <label class="f">Repositorio<select data-k="repo">${REPOS.map(t => `<option ${t === e.repo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-        <label class="f full">Enlace al repositorio<input type="url" data-k="url" value="${esc(e.url)}" placeholder="https://repositorio.ejemplo.edu.co/..."></label>
-        <label class="f full">Archivo (opcional, no se almacena)<input type="file" data-file="${i}"></label>
-      </div>
-      <div class="fmeta" id="fmeta${i}">${e.archivo ? `${ICON.file.replace('<svg', '<svg style="width:13px;height:13px;vertical-align:-2px"')} ${esc(e.archivo.name)} · ${num(e.archivo.size / 1024, 0)} KB${e.archivo.hash ? ' · SHA-256 ' + e.archivo.hash.slice(0, 20) + '…' : ''}` : ''}</div>
-    </div>`).join('');
-    $$('[data-k]', el).forEach(inp => inp.oninput = inp.onchange = () => { const i = +inp.closest('.ev').dataset.i; F.evidencias[i][inp.dataset.k] = inp.value; this.valPrev(); });
-    $$('[data-del]', el).forEach(b => b.onclick = () => { F.evidencias.splice(+b.dataset.del, 1); this.evid(); this.valPrev(); });
+    if (!F.evidencias.length) {
+      el.innerHTML = `<div class="dropzone">${ICON.evidencias}<b>Aún no hay soportes</b><span class="mini">Un acta, informe, resolución o base de datos que demuestre el valor reportado.</span><button class="btn primary" id="addEvid" type="button">+ Agregar evidencia</button></div>`;
+    } else {
+      el.innerHTML = F.evidencias.map((e, i) => `<div class="ev" data-i="${i}">
+        <div class="top"><span>${ICON.file.replace('<svg', '<svg width="15" height="15"')} Evidencia ${i + 1}</span><button class="btn sm danger" data-del="${i}" type="button">Quitar</button></div>
+        <div class="grid4">
+          <label class="f">Nombre del soporte *<input type="text" data-k="nombre" value="${esc(e.nombre)}" placeholder="Ej.: Informe técnico del periodo"></label>
+          <label class="f">Tipo<select data-k="tipo">${TIPOS_EVID.map(t => `<option ${t === e.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <label class="f">¿Dónde está guardado?<select data-k="repo">${REPOS.map(t => `<option ${t === e.repo ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          <label class="f full">Enlace al documento *<input type="url" data-k="url" value="${esc(e.url)}" placeholder="https://repositorio.ejemplo.edu.co/..."></label>
+          <label class="f full filebox">${ICON.file}<span>Adjuntar archivo para registrar su huella <small>(opcional, no se sube)</small></span><input type="file" data-file="${i}"></label>
+        </div>
+        <div class="fmeta" id="fmeta${i}">${e.archivo ? `✓ ${esc(e.archivo.name)} · ${num(e.archivo.size / 1024, 0)} KB${e.archivo.hash ? ' · SHA-256 ' + e.archivo.hash.slice(0, 20) + '…' : ''}` : ''}</div>
+      </div>`).join('') + `<button class="btn ghost" id="addEvid" type="button" style="width:100%">+ Agregar otra evidencia</button>`;
+    }
+    $('#addEvid').onclick = () => { F.evidencias.push({ id: uid(), nombre: '', tipo: TIPOS_EVID[1], repo: REPOS[0], url: '', archivo: null }); this.evid(); const ins = $$('#evidList .ev'); ins[ins.length - 1]?.querySelector('input')?.focus(); };
+    $$('[data-k]', el).forEach(inp => inp.oninput = inp.onchange = () => { const i = +inp.closest('.ev').dataset.i; F.evidencias[i][inp.dataset.k] = inp.value; });
+    $$('[data-del]', el).forEach(b => b.onclick = () => { F.evidencias.splice(+b.dataset.del, 1); this.evid(); });
     $$('[data-file]', el).forEach(inp => inp.onchange = async () => {
       const i = +inp.dataset.file; const f = inp.files[0]; if (!f) return;
       let hash = '';
       try { if (crypto?.subtle && f.size < 60 * 1024 * 1024) { const buf = await f.arrayBuffer(); hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join(''); } } catch (e) { hash = ''; }
       F.evidencias[i].archivo = { name: f.name, size: f.size, hash };
       if (!F.evidencias[i].nombre) { F.evidencias[i].nombre = f.name.replace(/\.[^.]+$/, ''); const n = inp.closest('.ev').querySelector('[data-k=nombre]'); if (n) n.value = F.evidencias[i].nombre; }
-      $('#fmeta' + i).textContent = `${f.name} · ${num(f.size / 1024, 0)} KB${hash ? ' · SHA-256 ' + hash.slice(0, 20) + '…' : ''}`;
-      this.valPrev();
+      $('#fmeta' + i).textContent = `✓ ${f.name} · ${num(f.size / 1024, 0)} KB${hash ? ' · SHA-256 ' + hash.slice(0, 20) + '…' : ''}`;
     });
   },
+  /* ---- Paso 5: revisar y enviar ---- */
+  p5() {
+    const F = UI.form; const ind = indByCod[F.cod]; const m = this.prevVal(); const per = periodoById(F.periodo);
+    const vp = validacionPrevia(ind, F.medicion, m.prev, F.evidencias, F.descripcion);
+    const ic = { ok: '✓', info: 'i', alerta: '!', error: '×' };
+    const sec = (t, n, body) => `<div class="sum-sec"><h4>${t}<button class="linkbtn" data-go2="${n}" type="button">${ICON.edit.replace('<svg', '<svg width="13" height="13"')} Editar</button></h4>${body}</div>`;
+    $('#wizBody').innerHTML = `<div class="reg">
+      <div class="card wiz-card"><p class="q">Revise antes de enviar</p><p class="qd">Así verá la OAP su reporte.</p>
+        <div class="sum-sec per"><h4>Periodo reportado</h4><div><b>${esc(per.nombre)}</b> · vigencia ${per.vig}${esExtemporaneo(per) ? ' · <b style="color:var(--bad)">extemporáneo</b>' : ''}</div><div class="mini">Información de ${infoCorte(per).cubre}, con corte al ${infoCorte(per).corteTxt}</div></div>
+        ${sec('Indicador', 1, `<div><b>${ind.cod}</b> · ${esc(ind.nombre)}</div><div class="mini">${esc(ind.resp)}</div>`)}
+        ${sec('Medición', 2, `<div class="sumnums"><div><span>Valor</span><b>${num(Number(F.medicion))}</b></div><div><span>Avance 2030</span><b style="color:var(--green)">${pct(m.a, 1)}</b></div><div><span>Suma al Plan</span><b>${pts(m.contribGlobal)} pts</b></div></div>${F.fuente ? `<div class="mini">Fuente: ${esc(F.fuente)}</div>` : ''}`)}
+        ${sec('Descripción', 3, `<div class="clamp">${esc(F.descripcion)}</div>`)}
+        ${sec(`Evidencias (${F.evidencias.length})`, 4, `<ul class="evmini">${F.evidencias.map(e => `<li>${e.archivo ? ICON.file : ICON.link}<span><b>${esc(e.nombre)}</b> · ${esc(e.tipo)} · ${esc(e.repo)}</span></li>`).join('')}</ul>`)}
+      </div>
+      <div class="card wiz-card"><h3 style="margin-top:0">Revisión automática</h3>
+        <ul class="vp">${vp.map(([lv, msg]) => `<li class="${lv}"><b>${ic[lv]}</b><span>${esc(msg)}</span></li>`).join('')}</ul>
+        <div class="explain mt">${ICON.send}<div><b>¿Qué pasa al enviar?</b><br>El reporte llega a la bandeja de la Oficina Asesora de Planeación. Si todo está bien lo validará y el avance del Plan se actualizará. Si algo falta, se lo devolverá con observaciones y lo verá en su Inicio.</div></div>
+        ${slineHTML('Borrador')}
+      </div></div>`;
+    $$('[data-go2]').forEach(b => b.onclick = () => this.ir(+b.dataset.go2));
+  },
+  /* ---- Guardar / enviar ---- */
   guardar(destino) {
     const F = UI.form; const ind = indByCod[F.cod]; const per = periodoById(F.periodo);
-    if (!per || !ind) { toast('Seleccione el periodo y el indicador.', 'error'); return; }
-    const vp = this.valPrev();
-    if (destino === 'Enviado' && vp.some(x => x[0] === 'error')) { toast('Corrija los errores de la validación previa antes de enviar.', 'error'); $('#valPrev').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (destino === 'Borrador' && F.medicion !== '' && isNaN(Number(F.medicion))) { toast('La medición debe ser numérica.', 'error'); return; }
+    if (!per || !ind) { toast('Seleccione el indicador.', 'error'); return; }
+    if (destino === 'Enviado') {
+      const m = this.prevVal(); const vp = validacionPrevia(ind, F.medicion, m.prev, F.evidencias, F.descripcion);
+      if (vp.some(x => x[0] === 'error')) { toast('Hay datos por completar: revise la lista en rojo.', 'error'); return; }
+    }
+    if (F.medicion !== '' && isNaN(Number(F.medicion))) { toast('La medición debe ser un número.', 'error'); return; }
     const ahora = nowISO(); const actor = actorActual(); const rol = esOAP() ? 'OAP' : 'Unidad';
     let rep = F.editId ? S.reportes.find(r => r.id === F.editId) : reporteExistente(F.cod, F.periodo);
     if (rep && !['Borrador', 'Devuelto'].includes(rep.estado)) { toast('Este reporte ya no se puede editar.', 'error'); return; }
@@ -2032,9 +2365,25 @@ const vRegistrar = {
       rep.historial.push({ f: ahora, actor, rol, accion: eraDevuelto ? 'Corrigió y reenvió el reporte' : 'Envió el reporte a la OAP', det: `Medición reportada: ${num(rep.medicion)}` });
     } else if (!eraDevuelto) rep.estado = 'Borrador';
     guardar();
-    toast(destino === 'Enviado' ? `Reporte ${rep.id} enviado a la Oficina Asesora de Planeación.` : `Borrador ${rep.id} guardado.`, 'ok');
-    if (destino === 'Enviado') { UI.form = { ...formVacio(F.periodo), dep: F.dep, _perfil: F._perfil }; ir('reportes'); setTimeout(() => abrirDetalle(rep.id), 60); }
-    else { F.editId = rep.id; render(); }
+    if (destino === 'Enviado') { UI.form = { ...formVacio(F.periodo), dep: F.dep, enviado: rep.id }; render(); window.scrollTo(0, 0); }
+    else { F.editId = rep.id; toast(`Borrador ${rep.id} guardado. Puede continuar cuando quiera.`, 'ok'); renderNav(ruta()); }
+  },
+  exito() {
+    const r = S.reportes.find(x => x.id === UI.form.enviado); const ind = indByCod[r.cod];
+    const sig = pendientesUnidad(r.unidad, r.periodo);
+    return `<div class="card succ"><div class="chk">${ICON.check}</div>
+      <h1>¡Reporte enviado!</h1><p>El reporte <b>${r.id}</b> del indicador <b>${ind.cod}</b> para el periodo <b>${esc(periodoById(r.periodo)?.nombre || r.periodo)}</b> (corte al ${infoCorte(periodoById(r.periodo))?.corteTxt || '—'}) ya está en la bandeja de la Oficina Asesora de Planeación.</p>
+      ${slineHTML('Enviado')}
+      <div class="explain" style="text-align:left">${ICON.clock}<div><b>¿Qué sigue?</b> La OAP revisará las evidencias. Si todo está bien, lo validará y el avance se actualizará automáticamente. Si encuentra algo por corregir, se lo devolverá con observaciones y lo verá en su Inicio.</div></div>
+      <div class="succ-actions">${sig.length ? `<button class="btn primary" id="sNext">${ICON.registrar} Reportar el siguiente del mismo periodo (${sig.length} pendientes)</button>` : ''}<button class="btn" id="sPdf">${ICON.pdf} Descargar ficha PDF</button><a class="btn" href="#inicio" id="sHome">Ir al inicio</a></div></div>`;
+  },
+  bindExito() {
+    UI.form._mostrado = true;
+    const r = S.reportes.find(x => x.id === UI.form.enviado);
+    const reset = () => { UI.form = { ...formVacio(r.periodo), dep: UI.form.dep }; };
+    if ($('#sNext')) $('#sNext').onclick = () => { const sig = pendientesUnidad(r.unidad, r.periodo)[0]; reset(); if (sig) { const ex = reporteExistente(sig.cod, r.periodo); if (ex) cargarEnForm(ex); else UI.form = { ...UI.form, cod: sig.cod, step: 2 }; } render(); window.scrollTo(0, 0); };
+    $('#sPdf').onclick = () => pdfCaso(r);
+    $('#sHome').onclick = reset;
   }
 };
 
@@ -2045,7 +2394,7 @@ const vReportes = {
     const base = reportesVisibles();
     return `
     <div class="page-head"><div><h1>${esOAP() ? 'Bandeja de validación' : 'Mis reportes'}</h1><p>${esOAP() ? 'Revise las evidencias, registre observaciones y valide o devuelva los reportes de las unidades.' : 'Consulte el estado de sus reportes, atienda las devoluciones y descargue las fichas PDF.'}</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnLote">${ICON.pdf} Fichas PDF (lista filtrada)</button>${esOAP() ? '' : `<a class="btn primary" href="#registrar">${ICON.registrar} Nuevo reporte</a>`}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnLote">${ICON.pdf} Fichas PDF de la lista</button>${esOAP() ? `<button class="btn primary" id="btnSig">${ICON.inbox} Revisar el siguiente</button>` : `<a class="btn primary" href="#registrar">${ICON.registrar} Nuevo reporte</a>`}</div></div>
     <div class="chips">${['', ...ESTADOS].map(e => `<button class="chip ${f.estado === e ? 'on' : ''}" data-est="${e}">${e || 'Todos'}<b>${e ? base.filter(r => r.estado === e).length : base.length}</b></button>`).join('')}</div>
     <div class="filters">
       <label class="grow">Buscar<input type="search" id="rQ" placeholder="ID, código, indicador o dependencia" value="${esc(f.q)}"></label>
@@ -2063,10 +2412,10 @@ const vReportes = {
   },
   tabla() {
     const list = this.filtrados();
-    $('#rTabla').innerHTML = list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Indicador</th>${esOAP() ? '<th>Dependencia</th>' : ''}<th>Periodo</th><th class="num">Medición</th><th class="num">Avance</th><th>Estado</th><th>Actualizado</th><th></th></tr></thead><tbody>
-      ${list.map(r => { const ind = indByCod[r.cod]; const m = metricasReporte(r); return `<tr class="click" data-id="${r.id}"><td style="white-space:nowrap"><b>${r.id}</b></td><td class="cstripe" style="--c:${compById[ind.c].color}"><b>${ind.cod}</b> ${esc(ind.nombre)}</td>${esOAP() ? `<td>${esc(r.unidad)}</td>` : ''}<td><small>${esc(periodoById(r.periodo)?.nombre || r.periodo)}</small></td><td class="num">${num(r.estado === 'Validado' ? r.medicionValidada : r.medicion)}</td><td class="num">${r.medicion == null ? '—' : pct(m.a, 1)}</td><td>${badgeEstado(r.estado)}</td><td><small>${fechaHora(r.actualizado)}</small></td><td class="right" style="white-space:nowrap"><button class="btn sm" data-pdf="${r.id}" title="Descargar ficha PDF">${ICON.pdf} PDF</button></td></tr>`; }).join('')}
-      </tbody></table></div><p class="mini">${list.length} reportes. Haga clic en una fila para ver el detalle${esOAP() ? ' y validar' : ''}.</p>` : '<div class="card empty">No hay reportes con estos filtros.</div>';
-    $$('#rTabla tr[data-id]').forEach(tr => tr.onclick = e => { if (e.target.closest('[data-pdf]')) return; abrirDetalle(tr.dataset.id); });
+    $('#rTabla').innerHTML = list.length ? `<div class="tbl-wrap"><table class="tbl cards"><thead><tr><th>ID</th><th>Indicador</th>${esOAP() ? '<th>Dependencia</th>' : ''}<th>Periodo</th><th class="num">Medición</th><th class="num">Avance</th><th>Estado</th><th>Actualizado</th><th></th></tr></thead><tbody>
+      ${list.map(r => { const ind = indByCod[r.cod]; const m = metricasReporte(r); return `<tr class="click" data-id="${r.id}"><td data-label="Reporte" style="white-space:nowrap"><b>${r.id}</b></td><td class="cstripe" style="--c:${compById[ind.c].color}"><b>${ind.cod}</b> ${esc(ind.nombre)}</td>${esOAP() ? `<td data-label="Dependencia">${esc(r.unidad)}</td>` : ''}<td data-label="Periodo"><small>${esc(periodoById(r.periodo)?.nombre || r.periodo)}</small></td><td data-label="Medición" class="num">${num(r.estado === 'Validado' ? r.medicionValidada : r.medicion)}</td><td data-label="Avance" class="num">${r.medicion == null ? '—' : pct(m.a, 1)}</td><td data-label="Estado">${badgeEstado(r.estado)}</td><td data-label="Actualizado"><small>${haceDias(r.actualizado)}</small></td><td class="right acts" style="white-space:nowrap">${r.estado === 'Devuelto' && !esOAP() ? `<a class="btn sm danger solid" href="#registrar?id=${r.id}">Corregir</a> ` : ''}${['Enviado', 'En revisión'].includes(r.estado) && esOAP() ? `<button class="btn sm primary" data-rev="${r.id}">Revisar</button> ` : ''}<button class="btn sm" data-pdf="${r.id}" title="Descargar ficha PDF">${ICON.pdf} PDF</button></td></tr>`; }).join('')}
+      </tbody></table></div><p class="mini">${list.length} reportes. Toque una fila para ver el detalle${esOAP() ? ' y validar' : ''}.</p>` : `<div class="card empty">${ICON.inbox}<p>No hay reportes con estos filtros.</p></div>`;
+    $$('#rTabla tr[data-id]').forEach(tr => tr.onclick = e => { if (e.target.closest('[data-pdf],a')) return; abrirDetalle(tr.dataset.id); });
     $$('#rTabla [data-pdf]').forEach(b => b.onclick = () => pdfCaso(S.reportes.find(r => r.id === b.dataset.pdf)));
   },
   bind() {
@@ -2077,43 +2426,51 @@ const vReportes = {
     $('#rComp').onchange = e => { f.comp = e.target.value; this.tabla(); };
     if ($('#rDep')) $('#rDep').onchange = e => { f.dep = e.target.value; this.tabla(); };
     $('#rPer').onchange = e => { f.per = e.target.value; this.tabla(); };
+    if ($('#btnSig')) $('#btnSig').onclick = () => { const r = siguientePendiente(); if (r) abrirDetalle(r.id); else toast('¡Bandeja al día! No hay reportes pendientes.', 'ok'); };
+    $$('#rTabla [data-rev]').forEach(b => b.onclick = () => abrirDetalle(b.dataset.rev));
     $('#btnLote').onclick = () => { const l = this.filtrados(); if (!l.length) return toast('No hay reportes en la lista.', 'warn'); if (l.length > 60 && !confirm(`Se generará un PDF con ${l.length} fichas. ¿Continuar?`)) return; pdfCasosLote(l, `Fichas_PDU_${l.length}_casos.pdf`); toast(`PDF con ${l.length} fichas generado.`, 'ok'); };
   }
 };
 
 /* ---------- Detalle de reporte (modal) ---------- */
-function abrirDetalle(id) {
+const OBS_RAPIDAS = ['El soporte corresponde a otra vigencia.', 'La medición no coincide con el soporte adjunto.', 'Falta el acto administrativo que formaliza el resultado.', 'El enlace al repositorio no abre o no tiene permisos.', 'Precise la fuente oficial del dato.'];
+function abrirDetalle(id, { hecho = '' } = {}) {
   const r = S.reportes.find(x => x.id === id); if (!r) return;
   const ind = indByCod[r.cod], c = compById[ind.c], m = metricasReporte(r), per = periodoById(r.periodo);
-  const puedeRevisar = esOAP() && ['Enviado', 'En revisión'].includes(r.estado);
   const esDuenio = esOAP() || r.unidad === S.usuario.unidad;
   const vp = validacionPrevia(ind, r.medicion, m.prev, r.evidencias, r.descripcion);
   const ic = { ok: '✓', info: 'i', alerta: '!', error: '×' };
+  const sig = esOAP() ? siguientePendiente(r.id) : null;
+  const nPend = S.reportes.filter(x => ['Enviado', 'En revisión'].includes(x.estado) && x.id !== r.id).length;
   let accion = '';
-  if (esOAP() && r.estado === 'Enviado') accion = `<div class="review"><b>Reporte recibido.</b> Inicie la revisión para verificar evidencias y registrar el resultado.<div class="actions" style="border:0;padding:0;margin-top:10px"><button class="btn success" id="aIniciar">Iniciar revisión</button></div></div>`;
-  if (esOAP() && r.estado === 'En revisión') accion = `<div class="review"><h3 style="margin-top:0">Revisión de la Oficina Asesora de Planeación</h3>
+  if (esOAP() && r.estado === 'Enviado') accion = `<div class="review"><div class="rv-head"><div><b>Reporte recibido</b><div class="mini">Inicie la revisión para verificar las evidencias y registrar el resultado.</div></div><button class="btn success" id="aIniciar">${ICON.check} Iniciar revisión</button></div></div>`;
+  if (esOAP() && r.estado === 'En revisión') accion = `<div class="review"><div class="rv-head"><h3 style="margin:0">Revisión de la OAP</h3><button class="btn sm" id="aTodo" type="button">${ICON.check} Marcar todo como cumple</button></div>
     <div class="checks">${CHECKS.map(([k, t]) => `<label><input type="checkbox" data-chk="${k}" ${r.checklist?.[k] ? 'checked' : ''}> ${esc(t)}</label>`).join('')}</div>
-    <div class="fgrid" style="margin-top:10px"><label class="f">Medición validada<input type="number" step="any" id="aMed" value="${r.medicionValidada ?? r.medicion ?? ''}"><small>Si ajusta el valor, explique el ajuste en las observaciones.</small></label>
+    <div class="fgrid" style="margin-top:10px"><label class="f"><span>Medición validada ${tip('Por defecto es el valor reportado. Si lo ajusta, explique el motivo en las observaciones.')}</span><input type="number" step="any" id="aMed" value="${r.medicionValidada ?? r.medicion ?? ''}"></label>
     <label class="f">Avance resultante<input type="text" id="aAv" disabled value="${pct(m.a, 1)}"></label>
-    <label class="f full">Observaciones${'<small> (obligatorias para devolver o ajustar)</small>'}<textarea id="aObs" rows="3">${esc(r.observaciones)}</textarea></label></div>
-    <div class="actions"><button class="btn" id="aGuardarRev">Guardar avance de revisión</button><button class="btn danger" id="aDevolver">Devolver con observaciones</button><button class="btn success" id="aValidar">Validar reporte</button></div></div>`;
-  if (esOAP() && r.estado === 'Validado') accion = `<div class="review" style="background:#FBFCFE;border-color:var(--line)"><b>Reporte validado</b> por ${esc(r.validadoPor)} el ${fechaHora(r.fechaValidacion)}.<div class="fgrid" style="margin-top:8px"><label class="f full">Motivo para reabrir (opcional)<input type="text" id="aMotivo" placeholder="Ej.: se detectó una inconsistencia en el soporte"></label></div><div class="actions" style="border:0;padding:0;margin-top:8px"><button class="btn" id="aReabrir">Reabrir revisión</button></div></div>`;
-  if (!esOAP() && esDuenio && r.estado === 'Devuelto') accion = `<div class="notice bad"><b>Devuelto por la OAP:</b> ${esc(r.observaciones)}<div style="margin-top:10px"><a class="btn primary" href="#registrar?id=${r.id}" data-close-go>Corregir y reenviar</a></div></div>`;
-  if (esDuenio && r.estado === 'Borrador') accion = `<div class="notice info">Este reporte está en borrador y la OAP aún no lo ve.<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#registrar?id=${r.id}" data-close-go>Continuar edición</a><button class="btn danger" id="aEliminar">Eliminar borrador</button></div></div>`;
+    <label class="f full">Observaciones <small>(obligatorias para devolver o ajustar el valor)</small><textarea id="aObs" rows="3" placeholder="Escriba o elija una observación frecuente">${esc(r.observaciones)}</textarea>
+    <div class="qchips">${OBS_RAPIDAS.map(o => `<button type="button" class="qchip" data-obs="${esc(o)}">+ ${esc(o)}</button>`).join('')}</div></label></div>
+    <div class="actions"><button class="btn" id="aGuardarRev">${ICON.save} Guardar y seguir después</button><button class="btn danger" id="aDevolver">Devolver a la unidad</button><button class="btn success" id="aValidar">${ICON.check} Validar reporte</button></div></div>`;
+  if (esOAP() && r.estado === 'Validado') accion = `<div class="review calm"><div class="rv-head"><div><b>Validado</b> por ${esc(r.validadoPor)} el ${fechaHora(r.fechaValidacion)}.</div></div><div class="fgrid" style="margin-top:8px"><label class="f full">Motivo para reabrir (opcional)<input type="text" id="aMotivo" placeholder="Ej.: se detectó una inconsistencia en el soporte"></label></div><div class="actions" style="border:0;padding:0;margin-top:8px"><button class="btn" id="aReabrir">Reabrir revisión</button></div></div>`;
+  if (!esOAP() && esDuenio && r.estado === 'Devuelto') accion = `<div class="notice bad"><b>Observación de la OAP:</b> ${esc(r.observaciones)}<div style="margin-top:10px"><a class="btn danger solid" href="#registrar?id=${r.id}" data-close-go>${ICON.edit} Corregir y reenviar</a></div></div>`;
+  if (esDuenio && r.estado === 'Borrador') accion = `<div class="notice info">Este reporte está en borrador y la OAP aún no lo ve.<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#registrar?id=${r.id}" data-close-go>${ICON.edit} Continuar</a><button class="btn danger" id="aEliminar">Eliminar borrador</button></div></div>`;
   const html = `
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">${badgeEstado(r.estado)} <span class="pill" style="background:${c.color};color:#fff">C${c.id} · ${esc(c.corto)}</span><span class="mini">${esc(per?.nombre || r.periodo)} · ${esc(r.unidad)}</span><span style="flex:1"></span><button class="btn sm" id="aPdf">${ICON.pdf} Descargar ficha PDF</button></div>
-    <div style="font-weight:700;font-size:15px;margin-bottom:12px">${ind.cod} · ${esc(ind.nombre)}</div>
-    <div class="det-grid">
+    ${hecho ? `<div class="nextbar"><span>${ICON.check.replace('<svg', '<svg width="18" height="18"')} ${esc(hecho)}</span>${esOAP() && sig ? `<button class="btn success sm" id="aSig">Revisar el siguiente (${nPend}) ${ICON.arrow}</button>` : esOAP() ? '<span class="mini">¡Bandeja al día!</span>' : ''}</div>` : ''}
+    <div class="det-top"><span class="pill" style="background:${c.color};color:#fff">C${c.id} · ${esc(c.corto)}</span><span class="pill st-Enviado">${ICON.cal.replace('<svg', '<svg width="13" height="13"')} ${esc(per?.nombre || r.periodo)}${per ? ' · corte ' + infoCorte(per).corteCorto : ''}${esExtemporaneo(per) ? ' · extemporáneo' : ''}</span><span class="mini">${esc(r.unidad)}</span><span style="flex:1"></span>${esOAP() && !hecho && sig && !['Enviado', 'En revisión'].includes(r.estado) ? `<button class="btn sm" id="aSig">Siguiente pendiente ${ICON.arrow}</button>` : ''}<button class="btn sm" id="aPdf">${ICON.pdf} Ficha PDF</button></div>
+    <div class="det-title">${ind.cod} · ${esc(ind.nombre)}</div>
+    ${slineHTML(r.estado)}
+    <div class="explain">${ICON.ayuda}<div><b>${esc(r.estado)}:</b> ${explica(r.estado)}</div></div>
+    ${accion}
+    <div class="det-grid mt">
       <div><div class="l">Línea base / Meta 2030</div><div class="v">${num(S.ind[r.cod].lb)} / ${num(S.ind[r.cod].meta)}</div></div>
       <div><div class="l">Medición reportada</div><div class="v">${num(r.medicion)}</div></div>
       <div><div class="l">Medición validada</div><div class="v">${r.medicionValidada != null ? num(r.medicionValidada) : 'Pendiente'}</div></div>
       <div><div class="l">Último validado previo</div><div class="v">${num(m.prev)} <small>(${m.prevY === 2020 ? 'LB' : m.prevY})</small></div></div>
-      <div><div class="l">Avance a 2030</div><div class="v" style="color:var(--green)">${pct(m.a, 1)}</div></div>
-      <div><div class="l">Semáforo (esperado ${pct(m.esp, 0)})</div><div class="v">${semHTML(m.sem)}</div></div>
-      <div><div class="l">Aporte al Plan</div><div class="v">${pts(m.contribGlobal)} pts</div></div>
-      <div><div class="l">Aporte incremental</div><div class="v">${m.deltaGlobal >= 0 ? '+' : ''}${pts(m.deltaGlobal)} pts</div></div>
+      <div><div class="l">Avance a 2030 ${tip('Medición frente a la meta 2030, con tope de 100%.')}</div><div class="v" style="color:var(--green)">${pct(m.a, 1)}</div></div>
+      <div><div class="l">Semáforo ${tip(`Compara el avance con lo esperado para la vigencia (${pct(m.esp, 0)}).`)}</div><div class="v">${semHTML(m.sem)}</div></div>
+      <div><div class="l">Suma al Plan ${tip('Puntos que el indicador aporta al avance global del Plan.')}</div><div class="v">${pts(m.contribGlobal)} pts</div></div>
+      <div><div class="l">Suma en el periodo</div><div class="v">${m.deltaGlobal >= 0 ? '+' : ''}${pts(m.deltaGlobal)} pts</div></div>
     </div>
-    ${accion}
     <div class="det-2 mt">
       <div>
         <h3>Descripción del avance</h3><div class="txt">${esc(r.descripcion || '—')}</div>
@@ -2125,7 +2482,7 @@ function abrirDetalle(id) {
         <p class="mini">Los enlaces de los datos de prueba apuntan a un dominio ficticio (ejemplo.edu.co).</p>
       </div>
       <div>
-        <h3>Validación previa automática</h3>
+        <h3>Revisión automática</h3>
         <ul class="vp">${vp.map(([lv, msg]) => `<li class="${lv}"><b>${ic[lv]}</b><span>${esc(msg)}</span></li>`).join('')}</ul>
         ${r.observaciones && r.estado !== 'Devuelto' ? `<h3>Observaciones de la OAP</h3><div class="txt">${esc(r.observaciones)}</div>` : ''}
         <h3>Trazabilidad</h3>
@@ -2133,26 +2490,30 @@ function abrirDetalle(id) {
       </div>
     </div>`;
   abrirModal(`Reporte ${r.id}`, html, () => {
+    $('#modalBody').scrollTop = 0; $('#modal').scrollTop = 0;
     $('#aPdf').onclick = () => pdfCaso(r);
+    if ($('#aSig')) $('#aSig').onclick = () => { const s = siguientePendiente(r.id); if (s) abrirDetalle(s.id); };
     $$('[data-close-go]').forEach(a => a.onclick = () => cerrarModal());
     const push = (accion, det) => r.historial.push({ f: nowISO(), actor: actorActual(), rol: 'OAP', accion, det: det || '' });
-    const fin = (msg) => { r.actualizado = nowISO(); guardar(); toast(msg, 'ok'); render(); abrirDetalle(r.id); };
-    if ($('#aIniciar')) $('#aIniciar').onclick = () => { r.estado = 'En revisión'; push('Inició la revisión'); fin('Revisión iniciada.'); };
+    const fin = (msg) => { r.actualizado = nowISO(); guardar(); render(); abrirDetalle(r.id, { hecho: msg }); };
+    if ($('#aIniciar')) $('#aIniciar').onclick = () => { r.estado = 'En revisión'; push('Inició la revisión'); r.actualizado = nowISO(); guardar(); render(); abrirDetalle(r.id); };
+    if ($('#aTodo')) $('#aTodo').onclick = () => $$('[data-chk]').forEach(c => c.checked = true);
+    $$('[data-obs]').forEach(b => b.onclick = () => { const t = $('#aObs'); t.value = (t.value.trim() ? t.value.trim() + ' ' : '') + b.dataset.obs; t.focus(); });
     if ($('#aMed')) $('#aMed').oninput = e => { const v = e.target.value === '' ? null : Number(e.target.value); $('#aAv').value = pct(avanceInd(ind, v), 1); };
     const leerRev = () => { CHECKS.forEach(([k]) => r.checklist[k] = $(`[data-chk="${k}"]`).checked); return { med: $('#aMed').value === '' ? null : Number($('#aMed').value), obs: $('#aObs').value.trim() }; };
-    if ($('#aGuardarRev')) $('#aGuardarRev').onclick = () => { const { obs } = leerRev(); r.observaciones = obs; push('Guardó avance de la revisión', `${Object.values(r.checklist).filter(Boolean).length}/${CHECKS.length} criterios verificados`); fin('Avance de revisión guardado.'); };
-    if ($('#aDevolver')) $('#aDevolver').onclick = () => { const { obs } = leerRev(); if (obs.length < 15) { toast('Escriba observaciones claras (mínimo 15 caracteres) para devolver el reporte.', 'error'); $('#aObs').focus(); return; } r.observaciones = obs; r.estado = 'Devuelto'; push('Devolvió el reporte con observaciones', obs); fin(`Reporte ${r.id} devuelto a ${r.unidad}.`); };
+    if ($('#aGuardarRev')) $('#aGuardarRev').onclick = () => { const { obs } = leerRev(); r.observaciones = obs; push('Guardó avance de la revisión', `${Object.values(r.checklist).filter(Boolean).length}/${CHECKS.length} criterios verificados`); r.actualizado = nowISO(); guardar(); toast('Revisión guardada. Puede continuar después.', 'ok'); render(); };
+    if ($('#aDevolver')) $('#aDevolver').onclick = () => { const { obs } = leerRev(); if (obs.length < 15) { toast('Escriba o elija una observación para que la unidad sepa qué corregir.', 'error'); $('#aObs').focus(); return; } r.observaciones = obs; r.estado = 'Devuelto'; push('Devolvió el reporte con observaciones', obs); fin(`Reporte devuelto a ${r.unidad}.`); };
     if ($('#aValidar')) $('#aValidar').onclick = () => {
       const { med, obs } = leerRev();
       const falt = CHECKS.filter(([k]) => !r.checklist[k]);
-      if (falt.length) { toast(`Faltan ${falt.length} criterios por verificar. Si no se cumplen, devuelva el reporte.`, 'error'); return; }
+      if (falt.length) { toast(`Faltan ${falt.length} criterios por marcar. Si alguno no se cumple, devuelva el reporte.`, 'error'); return; }
       if (med == null || isNaN(med) || med < 0) { toast('Ingrese una medición validada válida.', 'error'); return; }
       if (med !== r.medicion && obs.length < 15) { toast('Ajustó la medición: explique el ajuste en las observaciones.', 'error'); $('#aObs').focus(); return; }
       r.medicionValidada = med; r.observaciones = obs; r.estado = 'Validado'; r.validadoPor = actorActual(); r.fechaValidacion = nowISO();
       push('Validó el reporte', `Medición validada: ${num(med)}${med !== r.medicion ? ` (ajustada; reportada ${num(r.medicion)})` : ''}`);
-      fin(`Reporte ${r.id} validado. La matriz y el avance se actualizaron.`);
+      fin('Reporte validado. El avance, la matriz y los informes ya se actualizaron.');
     };
-    if ($('#aReabrir')) $('#aReabrir').onclick = () => { if (!confirm('¿Reabrir la revisión? La medición dejará de contar en el avance hasta que se valide de nuevo.')) return; const mot = $('#aMotivo').value.trim(); r.estado = 'En revisión'; r.medicionValidada = null; r.fechaValidacion = null; push('Reabrió la revisión', mot); fin('Revisión reabierta.'); };
+    if ($('#aReabrir')) $('#aReabrir').onclick = () => { if (!confirm('¿Reabrir la revisión? La medición dejará de contar en el avance hasta que se valide de nuevo.')) return; const mot = $('#aMotivo').value.trim(); r.estado = 'En revisión'; r.medicionValidada = null; r.fechaValidacion = null; push('Reabrió la revisión', mot); r.actualizado = nowISO(); guardar(); render(); abrirDetalle(r.id); };
     if ($('#aEliminar')) $('#aEliminar').onclick = () => { if (!confirm(`¿Eliminar el borrador ${r.id}? Esta acción no se puede deshacer.`)) return; S.reportes = S.reportes.filter(x => x.id !== r.id); guardar(); cerrarModal(); toast('Borrador eliminado.', 'ok'); render(); };
   });
 }
@@ -2247,9 +2608,9 @@ const vEvidencias = {
     const f = UI.f.ev; const q = f.q.trim().toLowerCase();
     const list = this.todas().filter(({ e, r }) => (!f.repo || e.repo === f.repo) && (!f.tipo || e.tipo === f.tipo) && (!f.estado || r.estado === f.estado) && (!f.comp || indByCod[r.cod].c === f.comp) &&
       (!q || [e.nombre, e.url, r.id, r.cod, indByCod[r.cod].nombre, r.unidad].join(' ').toLowerCase().includes(q)));
-    $('#eTabla').innerHTML = list.length ? `<div class="tbl-wrap tbl-mx"><table class="tbl"><thead><tr><th style="min-width:220px">Evidencia</th><th>Repositorio</th><th style="min-width:200px">Indicador</th><th>Reporte</th><th class="hide-sm">Dependencia</th><th>Estado</th><th>Soporte</th></tr></thead><tbody>
-      ${list.map(({ e, r }) => `<tr><td><b>${esc(e.nombre)}</b><div class="mini">${esc(e.tipo)}</div></td><td><small>${esc(e.repo)}</small></td><td><b>${r.cod}</b> <small>${esc(indByCod[r.cod].nombre)}</small></td><td style="white-space:nowrap"><a href="#" data-det="${r.id}">${r.id}</a></td><td class="hide-sm"><small>${esc(r.unidad)}</small></td><td>${badgeEstado(r.estado)}</td>
-      <td style="white-space:nowrap">${e.url ? `<a class="btn sm" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${ICON.link} Abrir</a>` : ''}${e.archivo ? `<div class="mini" title="${esc(e.archivo.hash || '')}">${esc(e.archivo.name)}${e.archivo.hash ? '<br>SHA-256 ' + e.archivo.hash.slice(0, 12) + '…' : ''}</div>` : ''}</td></tr>`).join('')}
+    $('#eTabla').innerHTML = list.length ? `<div class="tbl-wrap tbl-mx"><table class="tbl cards"><thead><tr><th style="min-width:220px">Evidencia</th><th>Repositorio</th><th style="min-width:200px">Indicador</th><th>Reporte</th><th class="hide-sm">Dependencia</th><th>Estado</th><th>Soporte</th></tr></thead><tbody>
+      ${list.map(({ e, r }) => `<tr><td class="cstripe" style="--c:${compById[indByCod[r.cod].c].color}"><b>${esc(e.nombre)}</b><div class="mini">${esc(e.tipo)}</div></td><td data-label="Repositorio"><small>${esc(e.repo)}</small></td><td data-label="Indicador"><b>${r.cod}</b> <small>${esc(indByCod[r.cod].nombre)}</small></td><td data-label="Reporte" style="white-space:nowrap"><a href="#" data-det="${r.id}">${r.id}</a></td><td class="hide-sm" data-label="Dependencia"><small>${esc(r.unidad)}</small></td><td data-label="Estado">${badgeEstado(r.estado)}</td>
+      <td data-label="Soporte" style="white-space:nowrap">${e.url ? `<a class="btn sm" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${ICON.link} Abrir</a>` : ''}${e.archivo ? `<div class="mini" title="${esc(e.archivo.hash || '')}">${esc(e.archivo.name)}${e.archivo.hash ? '<br>SHA-256 ' + e.archivo.hash.slice(0, 12) + '…' : ''}</div>` : ''}</td></tr>`).join('')}
       </tbody></table></div><p class="mini">${list.length} evidencias. Los enlaces de prueba usan un dominio ficticio.</p>` : '<div class="card empty">No hay evidencias con estos filtros.</div>';
     $$('#eTabla [data-det]').forEach(a => a.onclick = e => { e.preventDefault(); abrirDetalle(a.dataset.det); });
   },
@@ -2313,18 +2674,19 @@ const vParametros = {
     const P = S.config.pesosP, C = S.config.pesosC;
     return `
     <div class="page-head"><div><h1>Parámetros del seguimiento</h1><p>Periodos de reporte y ponderaciones (supuestos del prototipo). ${esOAP() ? '' : '<b>Solo la OAP puede modificar estos parámetros.</b>'}</p></div></div>
-    <div class="grid g2">
-      <div class="card"><h2>Periodos de seguimiento</h2>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Periodo</th><th>Tipo</th><th>Ventana de reporte</th><th class="c">Abierto</th></tr></thead><tbody>
-        ${S.config.periodos.map((p, i) => `<tr><td><b>${esc(p.nombre)}</b><div class="mini">${p.id} · vigencia ${p.vig}</div></td><td>${p.tipo}</td><td><small>${fechaCorta(p.inicio + 'T12:00:00')} – ${fechaCorta(p.cierre + 'T12:00:00')}</small></td><td class="c"><label class="switch"><input type="checkbox" data-per="${i}" ${p.abierto ? 'checked' : ''} ${dis}><span></span></label></td></tr>`).join('')}
+    <div class="grid g2 par">
+      <div class="card"><h2>Periodos de seguimiento</h2><p class="mini" style="margin-top:-4px">Active el interruptor para abrir un periodo. Las vigencias anteriores (2022–2025) están cerradas; ábralas solo para reportes extemporáneos o ajustes.</p>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Periodo</th><th>Corte de la información</th><th>Plazo para reportar</th><th class="c">Abierto</th></tr></thead><tbody>
+        ${S.config.periodos.map((p, i) => [p, i]).sort((a, b) => b[0].vig - a[0].vig || String(infoCorte(b[0]).corte).localeCompare(String(infoCorte(a[0]).corte))).map(([p, i]) => `<tr><td><b>${esc(p.nombre)}</b>${esExtemporaneo(p) ? ' <span class="pill st-Borrador">Vigencia anterior</span>' : ''}<div class="mini">${p.tipo} · vigencia ${p.vig}</div></td><td><small>${infoCorte(p).corteCorto}<br>${infoCorte(p).cubre}</small></td><td><small>${fechaCorta(p.inicio + 'T12:00:00')} –<br>${fechaCorta(p.cierre + 'T12:00:00')}</small></td><td class="c"><label class="switch"><input type="checkbox" data-per="${i}" ${p.abierto ? 'checked' : ''} ${dis}><span></span></label></td></tr>`).join('')}
         </tbody></table></div>
         <h3>Agregar periodo</h3>
         <div class="fgrid">
-          <label class="f">Vigencia<select id="pVig" ${dis}>${[2026, 2027, 2028, 2029, 2030].map(y => `<option>${y}</option>`).join('')}</select></label>
+          <label class="f">Vigencia<select id="pVig" ${dis}>${ANIOS.map(y => `<option ${y === S.config.vigenciaActual ? 'selected' : ''}>${y}${y < S.config.vigenciaActual ? ' (anterior)' : ''}</option>`).join('')}</select></label>
           <label class="f">Tipo de corte<select id="pTipo" ${dis}><option>Semestral</option><option>Anual</option><option>Trimestral</option></select></label>
           <label class="f full">Nombre<input type="text" id="pNom" placeholder="Ej.: Corte I · 2027 (enero–junio)" ${dis}></label>
           <label class="f">Inicio de reporte<input type="date" id="pIni" ${dis}></label>
           <label class="f">Cierre de reporte<input type="date" id="pFin" ${dis}></label>
+          <label class="f full">Fecha de corte de la información <small>(hasta qué fecha se mide el dato)</small><input type="date" id="pCorte" ${dis}></label>
         </div>
         <div class="actions"><button class="btn primary" id="pAdd" ${dis}>Agregar periodo</button></div>
         <p class="mini">El avance anual de la matriz toma la última medición validada de cada vigencia (prevalece el cierre anual sobre los cortes parciales).</p>
@@ -2352,13 +2714,13 @@ const vParametros = {
     this.sumas();
     $$('[data-wc],[data-wp]').forEach(i => i.oninput = () => this.sumas());
     if (!esOAP()) return;
-    $$('[data-per]').forEach(i => i.onchange = () => { const p = S.config.periodos[+i.dataset.per]; p.abierto = i.checked; guardar(); toast(`Periodo «${p.nombre}» ${p.abierto ? 'abierto' : 'cerrado'}.`, 'ok'); renderNav(ruta()); });
+    $$('[data-per]').forEach(i => i.onchange = () => { const p = S.config.periodos[+i.dataset.per]; p.abierto = i.checked; let ampl = ''; if (p.abierto && infoPeriodo(p).vencido) { const hoy = new Date(); const fin = new Date(hoy.getTime() + 30 * 864e5); const iso = d => d.toISOString().slice(0, 10); p.inicio = iso(hoy); p.cierre = iso(fin); ampl = ` Plazo para reportar hasta el ${fechaCorta(p.cierre + 'T12:00:00')}.`; } guardar(); toast(`Periodo «${p.nombre}» ${p.abierto ? 'abierto' : 'cerrado'}.${p.abierto && esExtemporaneo(p) ? ' Las unidades ya pueden reportar la vigencia ' + p.vig + ' como extemporánea.' : ''}${ampl}`, 'ok'); render(); });
     $('#pAdd').onclick = () => {
-      const vig = +$('#pVig').value, tipo = $('#pTipo').value, nombre = $('#pNom').value.trim(), inicio = $('#pIni').value, cierre = $('#pFin').value;
-      if (!nombre || !inicio || !cierre) return toast('Complete nombre, inicio y cierre.', 'error');
+      const vig = parseInt($('#pVig').value, 10), tipo = $('#pTipo').value, nombre = $('#pNom').value.trim(), inicio = $('#pIni').value, cierre = $('#pFin').value, corte = $('#pCorte').value;
+      if (!nombre || !inicio || !cierre || !corte) return toast('Complete nombre, fecha de corte, inicio y cierre.', 'error');
       if (cierre < inicio) return toast('El cierre debe ser posterior al inicio.', 'error');
       const id = `${vig}-${tipo[0]}${S.config.periodos.filter(p => p.vig === vig && p.tipo === tipo).length + 1}`;
-      S.config.periodos.push({ id, vig, tipo, nombre, inicio, cierre, abierto: true }); guardar(); toast('Periodo agregado y abierto.', 'ok'); render();
+      S.config.periodos.push({ id, vig, tipo, nombre, corte, inicio, cierre, abierto: true }); guardar(); toast('Periodo agregado y abierto.', 'ok'); render();
     };
     $('#wSave').onclick = () => {
       const wc = Object.fromEntries($$('[data-wc]').map(i => [i.dataset.wc, (+i.value || 0) / 100]));
@@ -2374,9 +2736,10 @@ const vParametros = {
 
 /* ===================== AYUDA ===================== */
 const vAyuda = {
+  bind() { $$('[data-tour]').forEach(b => b.onclick = () => abrirTour()); },
   html() {
     return `
-    <div class="page-head"><div><h1>Ayuda y metodología</h1><p>Cómo funciona el flujo entre las unidades responsables y la Oficina Asesora de Planeación.</p></div></div>
+    <div class="page-head"><div><h1>Ayuda y metodología</h1><p>Cómo funciona el flujo entre las unidades responsables y la Oficina Asesora de Planeación.</p></div><button class="btn primary" data-tour>${ICON.play} Ver recorrido guiado</button></div>
     <div class="steps">
       <div><b>Registro de la unidad</b>La vicerrectoría, decanatura o dirección registra la medición del indicador en el periodo abierto, con la descripción del avance y las evidencias.</div>
       <div><b>Validación previa automática</b>El aplicativo revisa el formato, el tipo de acumulación, variaciones atípicas y la presencia de soportes antes de permitir el envío.</div>
@@ -2414,11 +2777,201 @@ const vAyuda = {
   }
 };
 
+/* =====================================================================
+   Experiencia de usuario: ayudas, inicio por rol, recorrido guiado
+   ===================================================================== */
+Object.assign(ICON, {
+  inicio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>'
+});
+
+/* ---------- Componentes pequeños ---------- */
+const tip = t => `<button type="button" class="tip" data-tip="${esc(t)}" aria-label="Ayuda: ${esc(t)}">i</button>`;
+const WAVE = '<svg class="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C300 40 600 200 1200 60 L1200 200 L0 200 Z" fill="rgba(255,255,255,.07)"/><path d="M0 165 C400 85 800 225 1200 115 L1200 200 L0 200 Z" fill="rgba(255,255,255,.07)"/></svg>';
+function ringSVG(v, { size = 120, stroke = 12, color = '#fff', track = 'rgba(255,255,255,.22)', label = '', text = '#fff' } = {}) {
+  const r = (size - stroke) / 2, C = 2 * Math.PI * r, h = size / 2;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct(v, 0)} ${esc(label)}">
+    <circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
+    <circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${(C * clamp01(v)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${h} ${h})"/>
+    <text x="50%" y="${label ? '46%' : '52%'}" text-anchor="middle" dominant-baseline="middle" fill="${text}" font-size="${size * 0.21}" font-weight="800">${pct(v, 0)}</text>
+    ${label ? `<text x="50%" y="66%" text-anchor="middle" fill="${text}" font-size="${size * 0.085}" opacity=".85">${esc(label)}</text>` : ''}</svg>`;
+}
+function saludo() { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; }
+function haceDias(iso) { if (!iso) return ''; const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5); return d <= 0 ? 'hoy' : d === 1 ? 'hace 1 día' : `hace ${d} días`; }
+function infoPeriodo(p) {
+  if (!p) return null;
+  const ini = new Date(p.inicio + 'T00:00:00').getTime(), fin = new Date(p.cierre + 'T23:59:59').getTime(), now = Date.now();
+  return { dias: Math.max(0, Math.ceil((fin - now) / 864e5)), avance: clamp01((now - ini) / (fin - ini)), vencido: now > fin };
+}
+const PASOS_ESTADO = ['Borrador', 'Enviado', 'En revisión', 'Validado'];
+function slineHTML(estado) {
+  const idx = { 'Borrador': 0, 'Enviado': 1, 'En revisión': 2, 'Devuelto': 2, 'Validado': 3 }[estado];
+  return `<div class="sline" aria-label="Estado: ${esc(estado)}">${PASOS_ESTADO.map((s, i) => {
+    let cls = i < idx ? 'done' : i === idx ? 'now' : '';
+    if (estado === 'Validado' && i === 3) cls = 'done';
+    if (estado === 'Devuelto' && i === 2) cls = 'bad';
+    const label = estado === 'Devuelto' && i === 2 ? 'Devuelto' : s;
+    const mark = cls === 'done' ? ICON.check.replace('<svg', '<svg width="14" height="14"') : cls === 'bad' ? '!' : i + 1;
+    return `<div class="s ${cls}"><div class="c">${mark}</div>${label}</div>`;
+  }).join('')}</div>`;
+}
+const EXPLICA = {
+  'Borrador': ['Solo su dependencia ve este reporte. Complételo y envíelo a la OAP cuando esté listo.', 'La unidad todavía no lo ha enviado; aún no está en su bandeja.'],
+  'Enviado': ['Está en la bandeja de la Oficina Asesora de Planeación esperando revisión. No tiene que hacer nada por ahora.', 'Llegó a su bandeja. Inicie la revisión para verificar las evidencias.'],
+  'En revisión': ['La OAP está verificando las evidencias. Le avisaremos aquí si debe corregir algo.', 'Marque los criterios que se cumplen, registre observaciones si las hay y valide o devuelva.'],
+  'Devuelto': ['La OAP encontró algo por corregir. Lea las observaciones, ajuste el reporte y vuelva a enviarlo.', 'Está en manos de la unidad para corrección. Volverá a su bandeja cuando la reenvíen.'],
+  'Validado': ['El dato es oficial y ya cuenta en el avance del Plan.', 'El dato es oficial y ya cuenta en el avance del Plan, la matriz y los informes.']
+};
+const explica = e => EXPLICA[e][esOAP() ? 1 : 0];
+function siguientePendiente(excluir) {
+  return S.reportes.filter(r => ['Enviado', 'En revisión'].includes(r.estado) && r.id !== excluir)
+    .sort((a, b) => String(a.fechaEnvio).localeCompare(String(b.fechaEnvio)))[0];
+}
+function pendientesUnidad(dep, perId) {
+  return IND.filter(i => i.resp === dep).filter(i => { const r = reporteExistente(i.cod, perId); return !r || r.estado === 'Borrador'; });
+}
+function icardHTML(ind, rep, x, extra = '') {
+  const c = compById[ind.c]; const lock = rep && !['Borrador', 'Devuelto'].includes(rep.estado);
+  return `<button type="button" class="icard ${lock ? 'lock' : ''} ${rep?.estado === 'Devuelto' ? 'hot' : ''}" data-cod="${ind.cod}" style="--c:${c.color}">
+    <div class="top"><span class="cod">${ind.cod} · ${esc(c.corto)}</span>${rep ? badgeEstado(rep.estado) : '<span class="pill st-Sin">Sin reporte</span>'}</div>
+    <div class="nm">${esc(ind.nombre)}</div>
+    <div class="minibar" title="Avance actual ${pct(x.a, 0)}"><i style="width:${x.a * 100}%"></i></div>
+    <div class="ft"><span>Avance ${pct(x.a, 0)} · Meta ${num(S.ind[ind.cod].meta)}</span><span class="act">${lock ? ICON.lock.replace('<svg', '<svg width="13" height="13"') + ' Ver' : rep?.estado === 'Devuelto' ? 'Corregir →' : rep ? 'Continuar →' : 'Reportar →'}</span></div>${extra}
+  </button>`;
+}
+
+/* ---------------- Navegación por rol ---------------- */
+function renderNav(r) {
+  const pend = S.reportes.filter(x => ['Enviado', 'En revisión'].includes(x.estado)).length;
+  const dev = S.reportes.filter(x => x.estado === 'Devuelto' && x.unidad === S.usuario.unidad).length;
+  const grupos = esOAP() ? [
+    ['Mi trabajo', [['inicio', 'Inicio'], ['reportes', 'Validar reportes', pend], ['registrar', 'Registrar avance']]],
+    ['Consulta', [['tablero', 'Tablero'], ['matriz', 'Matriz de seguimiento'], ['evidencias', 'Evidencias']]],
+    ['Productos', [['informes', 'Informes y Excel']]],
+    ['Configuración', [['parametros', 'Parámetros'], ['ayuda', 'Ayuda']]]
+  ] : [
+    ['Mi trabajo', [['inicio', 'Inicio'], ['registrar', 'Registrar avance'], ['reportes', 'Mis reportes', dev]]],
+    ['Consulta', [['tablero', 'Tablero'], ['matriz', 'Matriz de seguimiento'], ['evidencias', 'Mis evidencias']]],
+    ['Productos', [['informes', 'Informes y Excel']]],
+    ['', [['ayuda', 'Ayuda']]]
+  ];
+  $('#nav').innerHTML = grupos.map(([g, items]) => (g ? `<div class="navsep">${g}</div>` : '<div style="height:10px"></div>') + items.map(([h, t, b]) => `<a href="#${h}" class="${r === h ? 'on' : ''}">${ICON[h]}<span>${t}</span>${b ? `<span class="badge">${b}</span>` : ''}</a>`).join('')).join('') +
+    `<div class="rolbox ${esOAP() ? 'oap' : 'uni'}"><span>${ICON.user}</span><div>Está trabajando como<b>${esc(esOAP() ? OAP : S.usuario.unidad)}</b><small>${esOAP() ? 'Revisa, valida y consolida.' : 'Reporta sus indicadores.'}</small></div></div>`;
+  const chip = $('#roleChip');
+  if (chip) { chip.className = 'rolechip ' + (esOAP() ? 'oap' : 'uni'); chip.textContent = esOAP() ? 'Perfil OAP' : 'Perfil unidad'; }
+}
+
+/* ===================== INICIO ===================== */
+const vInicio = {
+  html() {
+    const ab = periodosAbiertos()[0]; const ip = infoPeriodo(ab); const V = ab?.vig || UI.vig;
+    const plan = calcPlan(V);
+    const periodo = ab ? `<div class="period">${ICON.cal}<span>Periodo abierto: <b>${esc(ab.nombre)}</b> · corte al ${infoCorte(ab).corteTxt} · se reporta hasta el ${fechaCorta(ab.cierre + 'T12:00:00')}</span><b class="days">${ip.vencido ? 'Plazo vencido' : ip.dias + (ip.dias === 1 ? ' día' : ' días')}</b></div><div class="ptrack" title="Tiempo transcurrido del periodo"><i style="width:${ip.avance * 100}%"></i></div>` : `<div class="period">${ICON.cal}<span>No hay periodos de reporte abiertos</span></div>`;
+    if (esOAP()) {
+      const env = S.reportes.filter(r => r.estado === 'Enviado'), rev = S.reportes.filter(r => r.estado === 'En revisión'), dev = S.reportes.filter(r => r.estado === 'Devuelto'), val = S.reportes.filter(r => r.estado === 'Validado' && r.vig === V);
+      const cola = [...env, ...rev].sort((a, b) => String(a.fechaEnvio).localeCompare(String(b.fechaEnvio)));
+      const cobDep = DEPENDENCIAS.map(d => { const n = IND.filter(i => i.resp === d).length; const c = ab ? new Set(S.reportes.filter(r => r.unidad === d && r.periodo === ab.id && r.estado !== 'Borrador').map(r => r.cod)).size : 0; return { d, n, c, v: n ? c / n : 0 }; }).sort((a, b) => a.v - b.v);
+      return `
+      <section class="hero">${WAVE}<div class="hero-txt"><span class="rolechip oap light">Oficina Asesora de Planeación</span>
+        <h1>${saludo()}</h1><p>Tiene <b>${cola.length} reportes</b> esperando revisión. Valide los soportes y el avance del Plan se actualiza solo.</p>${periodo}</div>
+        <div class="hero-ring">${ringSVG(plan.global, { size: 132, label: 'avance del Plan' })}<small>Esperado ${V}: ${pct(plan.esperado, 0)}</small></div></section>
+      <div class="section-title"><h2>¿Qué tiene que hacer hoy?</h2><button class="btn sm ghost" data-tour>${ICON.play} Ver recorrido</button></div>
+      <div class="tasks">
+        <button type="button" class="task ${env.length ? 'hot' : ''}" data-act="next" style="--tc:#2563EB"><div class="ti">${ICON.inbox}</div><div class="n">${env.length}</div><div class="t">Nuevos por revisar</div><div class="d">Reportes enviados por las unidades que aún nadie revisa.</div><div class="go">Revisar el siguiente ${ICON.arrow}</div></button>
+        <a class="task" href="#reportes" data-filtro="En revisión" style="--tc:#B7791F"><div class="ti">${ICON.clock}</div><div class="n">${rev.length}</div><div class="t">En revisión</div><div class="d">Revisiones iniciadas que falta terminar.</div><div class="go">Continuar ${ICON.arrow}</div></a>
+        <a class="task" href="#reportes" data-filtro="Devuelto" style="--tc:#D23B3B"><div class="ti">${ICON.alert}</div><div class="n">${dev.length}</div><div class="t">Devueltos</div><div class="d">Esperando corrección de la unidad responsable.</div><div class="go">Ver lista ${ICON.arrow}</div></a>
+        <a class="task" href="#informes" style="--tc:#0F9D6E"><div class="ti">${ICON.check}</div><div class="n">${val.length}</div><div class="t">Validados ${V}</div><div class="d">Ya cuentan en el avance. Genere el informe y la matriz.</div><div class="go">Ir a informes ${ICON.arrow}</div></a>
+      </div>
+      <div class="grid g2">
+        <div class="card"><div class="section-title" style="margin-top:0"><h2 style="margin:0">Cola de revisión</h2><a class="linkbtn" href="#reportes">Ver bandeja completa</a></div>
+          ${cola.length ? `<ul class="queue">${cola.slice(0, 6).map(r => { const ind = indByCod[r.cod]; return `<li><span class="qd" style="background:${compById[ind.c].color}"></span><div class="qm"><b>${ind.cod} · ${esc(ind.nombre)}</b><small>${esc(r.unidad)} · enviado ${haceDias(r.fechaEnvio)}</small></div>${badgeEstado(r.estado)}<button class="btn sm primary" data-det="${r.id}">Revisar</button></li>`; }).join('')}</ul>` : `<div class="empty">${ICON.check}<p>¡Bandeja al día! No hay reportes pendientes.</p></div>`}</div>
+        <div class="card"><div class="section-title" style="margin-top:0"><h2 style="margin:0">Dependencias con menor reporte</h2>${tip('Porcentaje de indicadores de cada dependencia con reporte enviado en el periodo abierto.')}</div>
+          <div class="deplist">${cobDep.slice(0, 7).map(x => `<div class="dep"><span>${esc(x.d)}</span><div class="track"><div class="fill" style="width:${x.v * 100}%;background:${x.v < 0.2 ? 'var(--bad)' : x.v < 0.5 ? '#E0A21B' : 'var(--green)'}"></div></div><b>${x.c}/${x.n}</b></div>`).join('')}</div></div>
+      </div>${this.comoFunciona()}`;
+    }
+    const d = S.usuario.unidad; const inds = IND.filter(i => i.resp === d);
+    const est = i => ab ? reporteExistente(i.cod, ab.id) : null;
+    const porRep = inds.filter(i => { const r = est(i); return !r || r.estado === 'Borrador'; });
+    const dev = inds.map(est).filter(r => r?.estado === 'Devuelto');
+    const enOAP = inds.map(est).filter(r => r && ['Enviado', 'En revisión'].includes(r.estado));
+    const val = inds.map(est).filter(r => r?.estado === 'Validado');
+    const cob = inds.length ? (inds.length - porRep.length - dev.length) / inds.length : 0;
+    return `
+      <section class="hero uni">${WAVE}<div class="hero-txt"><span class="rolechip uni light">Unidad responsable</span>
+        <h1>${saludo()}</h1><p><b>${esc(d)}</b> tiene ${inds.length} indicadores del PDU a cargo. ${porRep.length ? `Le faltan <b>${porRep.length}</b> por reportar en este periodo.` : '¡Ya reportó todos sus indicadores en este periodo!'}</p>${periodo}</div>
+        <div class="hero-ring">${ringSVG(cob, { size: 132, label: 'reportado' })}<small>${inds.length - porRep.length - dev.length} de ${inds.length} enviados</small></div></section>
+      ${dev.length ? `<div class="alertbox">${ICON.alert}<div><b>La OAP le devolvió ${dev.length} ${dev.length === 1 ? 'reporte' : 'reportes'} para corregir.</b>${dev.slice(0, 3).map(r => `<div class="devrow"><span><b>${r.cod}</b> · ${esc(r.observaciones)}</span><a class="btn sm danger solid" href="#registrar?id=${r.id}">Corregir</a></div>`).join('')}</div></div>` : ''}
+      <div class="section-title"><h2>¿Qué tiene que hacer hoy?</h2><button class="btn sm ghost" data-tour>${ICON.play} Ver recorrido</button></div>
+      <div class="tasks">
+        <a class="task ${porRep.length ? 'hot' : ''}" href="#registrar" style="--tc:#26398A"><div class="ti">${ICON.registrar}</div><div class="n">${porRep.length}</div><div class="t">Por reportar</div><div class="d">Indicadores sin reporte enviado en el periodo abierto.</div><div class="go">Reportar ahora ${ICON.arrow}</div></a>
+        <a class="task" href="#reportes" data-filtro="Devuelto" style="--tc:#D23B3B"><div class="ti">${ICON.alert}</div><div class="n">${dev.length}</div><div class="t">Devueltos</div><div class="d">La OAP pidió ajustes. Corríjalos y reenvíe.</div><div class="go">Corregir ${ICON.arrow}</div></a>
+        <a class="task" href="#reportes" data-filtro="" style="--tc:#2563EB"><div class="ti">${ICON.clock}</div><div class="n">${enOAP.length}</div><div class="t">En manos de la OAP</div><div class="d">Enviados o en revisión. No requieren acción suya.</div><div class="go">Ver estado ${ICON.arrow}</div></a>
+        <a class="task" href="#reportes" data-filtro="Validado" style="--tc:#0F9D6E"><div class="ti">${ICON.check}</div><div class="n">${val.length}</div><div class="t">Validados</div><div class="d">Datos oficiales que ya cuentan en el avance del Plan.</div><div class="go">Ver ${ICON.arrow}</div></a>
+      </div>
+      <div class="section-title"><h2>Sus indicadores por reportar</h2>${porRep.length > 6 ? `<a class="linkbtn" href="#registrar">Ver los ${porRep.length}</a>` : ''}</div>
+      ${porRep.length ? `<div class="igrid">${porRep.slice(0, 6).map(i => icardHTML(i, est(i), plan.indMap[i.cod])).join('')}</div>` : `<div class="card empty">${ICON.check}<p>No tiene indicadores pendientes en este periodo.</p></div>`}
+      ${this.comoFunciona()}`;
+  },
+  comoFunciona() {
+    return `<div class="how"><div class="section-title"><h2>Así funciona</h2></div><div class="howgrid">
+      <div><span>1</span><b>La unidad reporta</b><small>Medición, descripción y soportes en 5 pasos.</small></div>
+      <div><span>2</span><b>El sistema revisa</b><small>Detecta datos atípicos o faltantes antes del envío.</small></div>
+      <div class="oap"><span>3</span><b>La OAP valida</b><small>Verifica evidencias y valida o devuelve.</small></div>
+      <div class="oap"><span>4</span><b>Todo se consolida</b><small>Avance, matriz, fichas PDF, informe y Excel al instante.</small></div></div></div>`;
+  },
+  bind() {
+    $$('[data-tour]').forEach(b => b.onclick = () => abrirTour());
+    $$('[data-det]').forEach(b => b.onclick = () => abrirDetalle(b.dataset.det));
+    $$('[data-act="next"]').forEach(b => b.onclick = () => { const r = siguientePendiente(); if (r) abrirDetalle(r.id); else toast('No hay reportes pendientes por revisar.', 'ok'); });
+    $$('[data-filtro]').forEach(a => a.onclick = () => { UI.f.rep = { q: '', estado: a.dataset.filtro, comp: '', dep: '', per: '' }; });
+    $$('.icard[data-cod]').forEach(b => b.onclick = () => ir('registrar?cod=' + b.dataset.cod));
+  }
+};
+
+/* ===================== Recorrido guiado ===================== */
+const TOUR = [
+  { art: 'logo', t: 'Bienvenido a SIG-PDU', d: 'Un solo lugar para reportar, revisar y consolidar el avance del Plan de Desarrollo Universitario 2020-2030 entre las unidades y la Oficina Asesora de Planeación.', n: 'Prototipo educativo: todos los datos son ficticios. No registre información real ni confidencial.' },
+  { art: 'user', t: 'Elija su perfil', d: 'Arriba a la derecha seleccione si trabaja como una unidad responsable (vicerrectoría, decanatura o dirección) o como la Oficina Asesora de Planeación. Cada perfil ve sus propias tareas en el Inicio.' },
+  { art: 'registrar', t: 'Las unidades reportan en 5 pasos', d: 'Indicador, medición, descripción, evidencias y envío. Antes de enviar, el sistema revisa el dato y le avisa si algo no cuadra.' },
+  { art: 'check', t: 'La OAP valida con una lista de chequeo', d: 'Revisa los soportes, registra observaciones y valida o devuelve el reporte. Cada acción queda en la trazabilidad del caso.' },
+  { art: 'pdf', t: 'Todo se consolida solo', d: 'El avance del Plan, la matriz, las fichas PDF de cada caso, el informe de seguimiento y el Excel se actualizan al instante.' }
+];
+function abrirTour(i = 0) {
+  let el = $('#tour'); if (!el) { el = document.createElement('div'); el.id = 'tour'; document.body.appendChild(el); }
+  const s = TOUR[i]; const last = i === TOUR.length - 1;
+  const art = s.art === 'logo' ? `<img src="${LOGO_PNG}" alt="Escudo de la Universidad del Magdalena" class="tour-logo">` : `<div class="tour-ic">${ICON[s.art]}</div>`;
+  el.innerHTML = `<div class="tour-box" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="tour-art">${WAVE}${art}<span class="tour-step">${i + 1} / ${TOUR.length}</span></div>
+    <div class="tour-body"><h2 id="tourT">${s.t}</h2><p>${s.d}</p>${s.n ? `<div class="notice warn" style="margin:8px 0 0">${s.n}</div>` : ''}</div>
+    <div class="tour-foot"><div class="tour-dots">${TOUR.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div style="display:flex;gap:8px">${!last ? '<button class="btn" data-t="skip">Omitir</button>' : ''}${i ? '<button class="btn" data-t="prev">Atrás</button>' : ''}<button class="btn primary" data-t="next">${last ? '¡Empezar!' : 'Siguiente'}</button></div></div></div>`;
+  el.style.display = 'grid';
+  const cerrar = () => { el.style.display = 'none'; if (!S.tourVisto) { S.tourVisto = true; guardar(); } };
+  $('[data-t="next"]', el).onclick = () => last ? cerrar() : abrirTour(i + 1);
+  if ($('[data-t="prev"]', el)) $('[data-t="prev"]', el).onclick = () => abrirTour(i - 1);
+  if ($('[data-t="skip"]', el)) $('[data-t="skip"]', el).onclick = cerrar;
+  el.onclick = e => { if (e.target === el) cerrar(); };
+  $('[data-t="next"]', el).focus();
+}
+
 /* ===================== Router ===================== */
-const VIEWS = { tablero: vTablero, registrar: vRegistrar, reportes: vReportes, matriz: vMatriz, evidencias: vEvidencias, informes: vInformes, parametros: vParametros, ayuda: vAyuda };
-function ruta() { return location.hash.slice(1).split('?')[0] || 'tablero'; }
+const VIEWS = { inicio: vInicio, tablero: vTablero, registrar: vRegistrar, reportes: vReportes, matriz: vMatriz, evidencias: vEvidencias, informes: vInformes, parametros: vParametros, ayuda: vAyuda };
+function ruta() { return location.hash.slice(1).split('?')[0] || 'inicio'; }
 function render() {
-  const r = VIEWS[ruta()] ? ruta() : 'tablero'; const v = VIEWS[r];
+  const r = VIEWS[ruta()] ? ruta() : 'inicio'; const v = VIEWS[r];
   renderNav(r);
   try { $('#main').innerHTML = v.html(); v.bind && v.bind(); }
   catch (err) { console.error(err); $('#main').innerHTML = `<div class="notice bad">Ocurrió un error al mostrar la vista: ${esc(err.message)}. Puede restablecer los datos de prueba en Parámetros.</div>`; }
@@ -2429,12 +2982,14 @@ function init() {
   cargarEstado();
   UI.vig = S.config.vigenciaActual || 2026;
   renderPerfil();
-  $('#perfilSel').onchange = e => { const v = e.target.value; S.usuario = v === 'oap' ? { rol: 'oap', unidad: S.usuario.unidad } : { rol: 'unidad', unidad: v.slice(2) }; guardar(); UI.f = {}; toast(`Perfil: ${v === 'oap' ? OAP : v.slice(2)}`); render(); };
+  $('#perfilSel').onchange = e => { const v = e.target.value; S.usuario = v === 'oap' ? { rol: 'oap', unidad: S.usuario.unidad } : { rol: 'unidad', unidad: v.slice(2) }; guardar(); UI.f = {}; toast(`Ahora trabaja como: ${v === 'oap' ? OAP : v.slice(2)}`); if (ruta() !== 'inicio') location.hash = 'inicio'; else render(); };
   $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
+  $('#helpBtn').onclick = () => abrirTour();
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-close]')) cerrarModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').classList.contains('hidden')) cerrarModal(); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const t = $('#tour'); if (t && t.style.display !== 'none') { t.style.display = 'none'; if (!S.tourVisto) { S.tourVisto = true; guardar(); } return; } if (!$('#modal').classList.contains('hidden')) cerrarModal(); });
   window.addEventListener('hashchange', () => { cerrarModal(); render(); window.scrollTo(0, 0); });
   render();
+  if (!S.tourVisto) setTimeout(() => abrirTour(), 400);
   if (memoriaSinStorage) toast('El navegador bloquea localStorage en este contexto: los datos se mantendrán solo mientras la página esté abierta.', 'warn');
 }
 document.addEventListener('DOMContentLoaded', init);
